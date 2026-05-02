@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Global Power Transmission Dashboard</title>
+<title>Global Power Systems Atlas · Vol. I — Global Transmission System Operators</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -162,7 +162,7 @@ footer{border-top:1px solid var(--border);padding:14px 0;margin-top:4px;backgrou
 .fp{font-family:var(--fm);font-size:.54rem;color:var(--text4);letter-spacing:.1em;font-style:italic;}
 ::-webkit-scrollbar{width:5px;height:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:#c9bfa6;border-radius:3px;}::-webkit-scrollbar-thumb:hover{background:var(--amber);}
 @media(max-width:1100px){.charts{grid-template-columns:1fr 1fr;}.charts .cc:last-child{grid-column:1/-1;}}
-@media(max-width:700px){.charts{grid-template-columns:1fr;}.charts .cc:last-child{grid-column:auto;}.hdr-title h1{font-size:1.9rem;}.country-panel{width:100%;}}
+@media(max-width:700px){.charts{grid-template-columns:1fr;}.charts .cc:last-child{grid-column:auto;}.hdr-title h1{font-size:1.9rem;}.country-panel{width:100%;}.cite-wrap{grid-template-columns:1fr;}.cite-eyebrow{border-right:none;border-bottom:1px solid var(--border);padding-right:0;padding-bottom:14px;}}
 
 /* TSO CONTINENTAL TABLE */
 .tso-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:4px;box-shadow:0 1px 4px rgba(26,22,18,.06);overflow-x:auto;margin-bottom:14px;}
@@ -231,6 +231,19 @@ footer{border-top:1px solid var(--border);padding:14px 0;margin-top:4px;backgrou
 .uk-cell-tag{display:inline-block;font-family:var(--fm);font-size:.5rem;padding:1px 5px;border-radius:2px;letter-spacing:.06em;margin-top:4px;font-weight:600;}
 .uk-cell-tag.op{background:rgba(58,112,200,.08);color:#3a70c8;border:1px solid rgba(58,112,200,.25);}
 .uk-cell-tag.ow{background:rgba(184,56,56,.08);color:#b83838;border:1px solid rgba(184,56,56,.25);}
+/* CITE SECTION */
+.cite-section{background:var(--card);border-top:2px solid var(--border);padding:22px 0 20px;}
+.cite-wrap{display:grid;grid-template-columns:auto 1fr 1fr;align-items:start;gap:24px;}
+.cite-eyebrow{display:flex;align-items:center;gap:10px;padding-right:24px;border-right:1px solid var(--border);}
+.cite-glyph{font-family:var(--fs);font-size:2rem;color:var(--amber);line-height:1;font-style:italic;}
+.cite-heading{font-family:var(--fm);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);white-space:nowrap;margin-top:4px;}
+.cite-col-label{font-family:var(--fm);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:7px;display:flex;align-items:center;gap:8px;}
+.cite-formatted{font-family:var(--fb);font-size:.75rem;color:var(--text2);line-height:1.65;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:10px 14px;}
+.cite-formatted em{font-style:italic;color:var(--text);}
+.cite-bib{font-family:var(--fm);font-size:.65rem;color:var(--text2);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:10px 14px;white-space:pre;overflow-x:auto;line-height:1.7;margin:0;}
+.copy-btn{font-family:var(--fm);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;background:var(--bg);border:1px solid var(--border);color:var(--text3);padding:2px 8px;border-radius:3px;cursor:pointer;transition:all .14s;}
+.copy-btn:hover{border-color:var(--bdhi);color:var(--amber);}
+.copy-btn.copied{background:rgba(42,122,78,.07);border-color:rgba(42,122,78,.3);color:var(--green);}
 </style>
 </head>
 <body>
@@ -238,12 +251,14 @@ footer{border-top:1px solid var(--border);padding:14px 0;margin-top:4px;backgrou
 <div class="container">
   <div class="hdr">
     <div class="hdr-title">
-      <h1><em style="font-style:italic;color:var(--amber)">⚡</em> Global Power Transmission</h1>
+      <div style="font-family:var(--fm);font-size:.52rem;color:var(--amber);letter-spacing:.2em;text-transform:uppercase;margin-bottom:5px;opacity:.85;">Global Power Systems Atlas &nbsp;·&nbsp; Vol. I</div>
+      <h1><em style="font-style:italic;color:var(--amber)">⚡</em> Global Transmission System Operators</h1>
       <p>Ownership · Legal framework · Voltage levels · Frequency · RE share (end-2025) · Interactive map · All ~147 countries RE shares verified end-2025 from official sources</p>
     </div>
     <div class="hdr-right">
       <span class="live-badge"><span class="dot"></span>REFERENCE DATABASE</span>
       <span class="hl-badge">~147 COUNTRIES</span>
+      <span class="hl-badge">S. KÜFEOĞLU · 2026</span>
     </div>
   </div>
 </div>
@@ -443,6 +458,51 @@ footer{border-top:1px solid var(--border);padding:14px 0;margin-top:4px;backgrou
   </div>
 </div>
 </footer>
+
+<!-- HOW TO CITE -->
+<section class="cite-section">
+<div class="container">
+  <div class="cite-wrap">
+    <div class="cite-eyebrow">
+      <div><div class="cite-glyph">❝</div><div class="cite-heading">How to<br>Cite</div></div>
+    </div>
+    <div>
+      <div class="cite-col-label">Formatted Citation</div>
+      <div class="cite-formatted">
+        Küfeoğlu, S. (2026). <em>Global Power Systems Atlas, Vol. I — Global Transmission System Operators</em> [Interactive web dashboard]. Retrieved from <span style="color:var(--amber)">https://kufeoglu.github.io/transmission/</span>
+      </div>
+      <div style="font-family:var(--fm);font-size:.52rem;color:var(--text4);margin-top:8px;letter-spacing:.06em;">Also available on Google Scholar · DOI registered · Part of the Global Power Systems Atlas series</div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:10px 14px;margin-top:10px;">
+        <div style="font-family:var(--fm);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">Full Series</div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="font-family:var(--fm);font-size:.62rem;color:var(--text);font-weight:600;">Vol. I &nbsp;— Global Transmission System Operators &nbsp;<span style="color:var(--amber)">kufeoglu.github.io/transmission/</span></div>
+          <div style="font-family:var(--fm);font-size:.62rem;color:var(--text2);">Vol. II &nbsp;— PS-RIQ: Regulatory &amp; Institutional Quality Index &nbsp;<span style="color:var(--text3)">kufeoglu.github.io/regulators/</span></div>
+          <div style="font-family:var(--fm);font-size:.62rem;color:var(--text2);">Vol. III — Global Distribution System Operators &nbsp;<span style="color:var(--text3)">kufeoglu.github.io/distribution/</span></div>
+          <div style="font-family:var(--fm);font-size:.62rem;color:var(--text2);">Vol. IV — Global Electricity Markets &nbsp;<span style="color:var(--text3)">kufeoglu.github.io/markets/</span></div>
+          <div style="font-family:var(--fm);font-size:.62rem;color:var(--text2);">Vol. V &nbsp;— Global Energy Storage &amp; Flexibility &nbsp;<span style="color:var(--text3)">kufeoglu.github.io/storage/</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="cite-col-label">BibTeX &nbsp;<button class="copy-btn" id="copyBtnV1" onclick="copyCite('bib-v1','copyBtnV1')">Copy</button></div>
+      <pre class="cite-bib" id="bib-v1">@misc{kufeoglu2026transmission,
+  author  = {K{\"u}feo{\u{g}}lu, Sinan},
+  title   = {{Global Power Systems Atlas, Vol. I ---
+             Global Transmission System Operators}},
+  year    = {2026},
+  url     = {https://kufeoglu.github.io/transmission/},
+  note    = {Interactive web dashboard. ~147 countries.
+             Ownership, legal framework, voltage levels,
+             system frequency, renewable energy share,
+             TSO count and operator/owner terminology.
+             Global Power Systems Atlas, Vol. I.
+             Accessed: \url{https://kufeoglu.github.io/transmission/}}
+}</pre>
+    </div>
+  </div>
+</div>
+</section>
+
 <div class="map-tooltip" id="mapTooltip"></div>
 
 <script>
@@ -1027,6 +1087,18 @@ function showPanel(rec){
 }
 function closePanel(){document.getElementById('countryPanel').classList.remove('open');}
 document.addEventListener('click',e=>{if(!e.target.closest('#countryPanel')&&!e.target.closest('#mapSvg'))closePanel();});
+// ── CITE ─────────────────────────────────────────────────────────────────────
+function copyCite(id,btnId){
+  const text=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.getElementById(btnId);btn.textContent='Copied ✓';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2200);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    const btn=document.getElementById(btnId);btn.textContent='Copied ✓';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2200);
+  });
+}
 // ── Init ──────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded',()=>{
   buildStats();buildRegional();buildTsoTable();buildCharts();render();buildMap();
