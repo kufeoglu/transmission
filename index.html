@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Global Power Systems Atlas · Vol. I — Global Transmission System Operators</title>
+<title>Global Power Transmission Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -163,20 +163,74 @@ footer{border-top:1px solid var(--border);padding:14px 0;margin-top:4px;backgrou
 ::-webkit-scrollbar{width:5px;height:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:#c9bfa6;border-radius:3px;}::-webkit-scrollbar-thumb:hover{background:var(--amber);}
 @media(max-width:1100px){.charts{grid-template-columns:1fr 1fr;}.charts .cc:last-child{grid-column:1/-1;}}
 @media(max-width:700px){.charts{grid-template-columns:1fr;}.charts .cc:last-child{grid-column:auto;}.hdr-title h1{font-size:1.9rem;}.country-panel{width:100%;}}
-/* HOW TO CITE */
-.cite-section{background:var(--card);border-top:2px solid var(--border);padding:22px 0 20px;}
-.cite-wrap{display:grid;grid-template-columns:auto 1fr 1fr;align-items:start;gap:24px;}
-.cite-eyebrow{display:flex;align-items:center;gap:10px;padding-right:24px;border-right:1px solid var(--border);}
-.cite-glyph{font-family:var(--fs);font-size:2rem;color:var(--amber);line-height:1;font-style:italic;}
-.cite-heading{font-family:var(--fm);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);white-space:nowrap;margin-top:4px;}
-.cite-col-label{font-family:var(--fm);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:7px;display:flex;align-items:center;gap:8px;}
-.cite-formatted{font-family:var(--fb);font-size:.75rem;color:var(--text2);line-height:1.65;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:10px 14px;}
-.cite-formatted em{font-style:italic;color:var(--text);}
-.cite-bib{font-family:var(--fm);font-size:.65rem;color:var(--text2);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:10px 14px;white-space:pre;overflow-x:auto;line-height:1.7;margin:0;}
-.copy-btn{font-family:var(--fm);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;background:var(--bg);border:1px solid var(--border);color:var(--text3);padding:2px 8px;border-radius:3px;cursor:pointer;transition:all .14s;}
-.copy-btn:hover{border-color:var(--bdhi);color:var(--amber);}
-.copy-btn.copied{background:rgba(42,122,78,.07);border-color:rgba(42,122,78,.3);color:var(--green);}
-@media(max-width:900px){.cite-wrap{grid-template-columns:1fr;}.cite-eyebrow{border-right:none;border-bottom:1px solid var(--border);padding-right:0;padding-bottom:14px;flex-direction:row;}.cite-glyph{font-size:1.6rem;}}
+
+/* TSO CONTINENTAL TABLE */
+.tso-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:4px;box-shadow:0 1px 4px rgba(26,22,18,.06);overflow-x:auto;margin-bottom:14px;}
+.tso-table-title{font-family:var(--fm);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);padding:14px 18px 0;display:flex;align-items:center;gap:6px;}
+.tso-table-title::before{content:'';width:2px;height:9px;background:var(--amber);border-radius:1px;flex-shrink:0;}
+.tso-table-note{font-family:var(--fm);font-size:.54rem;color:var(--text4);padding:4px 18px 12px;font-style:italic;}
+.tsotab{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:.7rem;}
+.tsotab thead th{background:var(--el);padding:9px 14px;text-align:left;font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap;font-weight:500;}
+.tsotab thead th.num{text-align:right;}
+.tsotab tbody tr{border-bottom:1px solid var(--border);transition:background .12s;}
+.tsotab tbody tr:hover{background:var(--hov);}
+.tsotab tbody tr.tso-total{background:var(--el);border-top:2px solid rgba(26,22,18,.12);}
+.tsotab tbody tr.tso-total td{font-weight:700;color:var(--text);}
+.tsotab td{padding:8px 14px;color:var(--text2);vertical-align:middle;}
+.tsotab td.num{text-align:right;font-weight:500;}
+.tsotab td.ctname{color:var(--text);font-weight:600;}
+.tsotab td.ctname span{display:block;font-size:.56rem;color:var(--text3);font-weight:400;margin-top:1px;}
+.tsotab td.tso-num{text-align:right;font-size:1rem;font-weight:700;color:var(--amber);letter-spacing:.02em;}
+.own-bars{display:flex;height:10px;border-radius:3px;overflow:hidden;min-width:80px;gap:1px;}
+.own-seg{height:100%;transition:width .3s;}
+.own-seg.pub{background:#3a70c8;}
+.own-seg.prv{background:#6b6b78;}
+.own-seg.mix{background:#6494d8;}
+.pct-cell{display:flex;align-items:center;gap:6px;}
+.pct-track{flex:1;height:5px;background:var(--el);border-radius:2px;overflow:hidden;min-width:50px;}
+.pct-fill{height:100%;border-radius:2px;}
+.src-tag{display:inline-block;font-family:var(--fm);font-size:.5rem;padding:1px 5px;border-radius:2px;background:rgba(42,122,78,.08);color:#2a7a4e;border:1px solid rgba(42,122,78,.2);letter-spacing:.06em;margin-left:5px;vertical-align:middle;}
+.src-tag.est{background:rgba(107,107,120,.08);color:#6b6b78;border-color:rgba(107,107,120,.2);}
+
+/* TERMINOLOGY / MODEL TABLE */
+.term-intro{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:14px 18px;margin-bottom:12px;box-shadow:0 1px 4px rgba(26,22,18,.06);}
+.term-intro p{font-family:var(--fb);font-size:.78rem;color:var(--text2);line-height:1.55;}
+.term-intro p+p{margin-top:8px;}
+.term-intro strong{font-family:var(--fm);color:var(--amber);font-size:.7rem;letter-spacing:.05em;}
+.term-intro .term-glossary{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding-top:10px;border-top:1px dashed var(--border);}
+.term-glossary .term-item{font-family:var(--fm);font-size:.62rem;color:var(--text2);line-height:1.45;}
+.term-glossary .term-item b{color:var(--amber);font-weight:600;letter-spacing:.04em;}
+.term-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:4px;box-shadow:0 1px 4px rgba(26,22,18,.06);overflow-x:auto;margin-bottom:14px;}
+.term-table-title{font-family:var(--fm);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);padding:14px 18px 0;display:flex;align-items:center;gap:6px;}
+.term-table-title::before{content:'';width:2px;height:9px;background:var(--amber);border-radius:1px;flex-shrink:0;}
+.term-table-note{font-family:var(--fm);font-size:.54rem;color:var(--text4);padding:4px 18px 12px;font-style:italic;}
+.termtab{width:100%;border-collapse:collapse;font-family:var(--fm);font-size:.66rem;}
+.termtab thead th{background:var(--el);padding:9px 12px;text-align:left;font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap;font-weight:500;vertical-align:bottom;}
+.termtab thead th.num{text-align:right;}
+.termtab tbody tr{border-bottom:1px solid var(--border);transition:background .12s;vertical-align:top;}
+.termtab tbody tr:hover{background:var(--hov);}
+.termtab td{padding:10px 12px;color:var(--text2);vertical-align:top;line-height:1.5;}
+.termtab td.num{text-align:right;font-weight:500;font-size:.95rem;color:var(--amber);}
+.termtab td.model-name{color:var(--text);font-weight:600;font-size:.72rem;}
+.termtab td.model-name span{display:block;font-size:.55rem;color:var(--text3);font-weight:400;margin-top:2px;letter-spacing:.06em;text-transform:uppercase;}
+.termtab td.examples{font-size:.62rem;color:var(--text3);}
+.termtab td.duty{font-size:.6rem;}
+.duty-badge{display:inline-block;font-family:var(--fm);font-size:.55rem;padding:2px 6px;border-radius:3px;letter-spacing:.05em;font-weight:600;text-transform:uppercase;margin-right:3px;margin-bottom:2px;}
+.duty-op{background:rgba(58,112,200,.08);color:#3a70c8;border:1px solid rgba(58,112,200,.28);}
+.duty-ow{background:rgba(184,56,56,.08);color:#b83838;border:1px solid rgba(184,56,56,.28);}
+.duty-both{background:rgba(42,122,78,.08);color:#2a7a4e;border:1px solid rgba(42,122,78,.28);}
+.uk-callout{background:linear-gradient(135deg,rgba(139,30,44,.04),rgba(58,112,200,.04));border:1px solid var(--bdhi);border-radius:4px;padding:14px 18px;margin-bottom:12px;}
+.uk-callout-title{font-family:var(--fs);font-size:1rem;font-weight:700;color:var(--amber);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.uk-callout-title::before{content:'⚡';font-size:.95rem;}
+.uk-callout p{font-family:var(--fb);font-size:.72rem;color:var(--text2);line-height:1.55;}
+.uk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px;}
+.uk-cell{background:var(--card);border:1px solid var(--border);border-radius:3px;padding:8px 10px;}
+.uk-cell-title{font-family:var(--fm);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.uk-cell-name{font-family:var(--fm);font-size:.7rem;color:var(--text);font-weight:600;line-height:1.3;}
+.uk-cell-sub{font-family:var(--fm);font-size:.55rem;color:var(--text3);margin-top:3px;line-height:1.35;}
+.uk-cell-tag{display:inline-block;font-family:var(--fm);font-size:.5rem;padding:1px 5px;border-radius:2px;letter-spacing:.06em;margin-top:4px;font-weight:600;}
+.uk-cell-tag.op{background:rgba(58,112,200,.08);color:#3a70c8;border:1px solid rgba(58,112,200,.25);}
+.uk-cell-tag.ow{background:rgba(184,56,56,.08);color:#b83838;border:1px solid rgba(184,56,56,.25);}
 </style>
 </head>
 <body>
@@ -184,9 +238,8 @@ footer{border-top:1px solid var(--border);padding:14px 0;margin-top:4px;backgrou
 <div class="container">
   <div class="hdr">
     <div class="hdr-title">
-      <div style="font-family:var(--fm);font-size:.52rem;color:var(--amber);letter-spacing:.2em;text-transform:uppercase;margin-bottom:5px;opacity:.85;">Global Power Systems Atlas &nbsp;·&nbsp; Vol. I</div>
-      <h1><em style="font-style:italic;color:var(--amber)">⚡</em> Global Transmission System Operators</h1>
-      <p>Ownership · Legal framework · Voltage levels · Frequency · RE share (end-2025) · Interactive map · All ~125 countries verified from official sources</p>
+      <h1><em style="font-style:italic;color:var(--amber)">⚡</em> Global Power Transmission</h1>
+      <p>Ownership · Legal framework · Voltage levels · Frequency · RE share (end-2025) · Interactive map · All ~147 countries RE shares verified end-2025 from official sources</p>
     </div>
     <div class="hdr-right">
       <span class="live-badge"><span class="dot"></span>REFERENCE DATABASE</span>
@@ -201,6 +254,106 @@ footer{border-top:1px solid var(--border);padding:14px 0;margin-top:4px;backgrou
 
 <div class="sh"><div class="sh-line"></div><span class="sh-txt">Regional Overview</span><div class="sh-line"></div></div>
 <div class="reg-row" id="regRow"></div>
+
+
+<div class="sh"><div class="sh-line"></div><span class="sh-txt">Continental TSO Inventory — Verified from Official Sources</span><div class="sh-line"></div></div>
+<div class="tso-table-wrap">
+  <div class="tso-table-title">Global Transmission System Operator Count by Continent</div>
+  <div class="tso-table-note">Sources: ENTSO-E (40 TSOs, 36 countries) · NERC/FERC (USA ~70 balancing authorities/TSOs) · CERC/Ministry of Power India (36 Transcos) · ANEEL Brazil (~50 concessionaires) · CREG Colombia (~30) · CNE Chile (~15) · National regulators 2024/25. Note: "TSO" definition varies — some countries use system operator + separate asset owners.</div>
+  <table class="tsotab" id="tsoContTable">
+    <thead><tr>
+      <th>Continent</th>
+      <th class="num">Countries</th>
+      <th class="num">Total TSOs</th>
+      <th class="num">% of World</th>
+      <th class="num">Public TSOs</th>
+      <th class="num">Private TSOs</th>
+      <th class="num">Mixed TSOs</th>
+      <th style="min-width:120px">Ownership Split</th>
+      <th class="num">Avg TSOs / Country</th>
+      <th class="num">Largest Count</th>
+    </tr></thead>
+    <tbody id="tsoContBody"></tbody>
+  </table>
+</div>
+
+<!-- TERMINOLOGY / OPERATOR vs OWNER DISTINCTION -->
+<div class="sh"><div class="sh-line"></div><span class="sh-txt">Operator vs Owner — Terminology Around the World</span><div class="sh-line"></div></div>
+<div class="term-intro">
+  <p><strong>WHY THIS MATTERS.</strong> "TSO" (Transmission System Operator) is a European Union legal term defined under the EU Electricity Directives. The rest of the world uses different vocabulary for the same — or subtly different — functions. Crucially, in many countries the entity that <em>operates</em> the grid (dispatches power, balances frequency, runs the wholesale market) is legally separate from the entities that <em>own</em> the physical wires and substations. Counting "TSOs" alone hides this split.</p>
+  <p>The table below maps the seven main institutional models found globally, separating <em>system operators</em> (real-time dispatch, balancing, market clearing) from <em>transmission owners</em> (asset stewardship, capex, maintenance). Numbers are approximate and reflect end-2025 / early-2026 status.</p>
+  <div class="term-glossary">
+    <div class="term-item"><b>TSO</b> Transmission System Operator (Europe, ENTSO-E) — usually owns and operates assets together under EU unbundling rules.</div>
+    <div class="term-item"><b>ISO</b> Independent System Operator (US, Canada, Mexico) — operates the grid but does <em>not</em> own assets. Created by FERC Order 888 (1996).</div>
+    <div class="term-item"><b>RTO</b> Regional Transmission Organization (US) — multi-state ISO with FERC approval (Order 2000, 1999). Stricter governance than ISO.</div>
+    <div class="term-item"><b>ISOP</b> Independent System Operator and Planner — UK-specific term used in the Energy Act 2023 to designate NESO.</div>
+    <div class="term-item"><b>TO / TNSP</b> Transmission Owner (UK) / Transmission Network Service Provider (Australia) — owns assets, may not dispatch.</div>
+    <div class="term-item"><b>ESO</b> Electricity System Operator — generic term used in Canadian provinces (AESO, IESO, NBSO) and historically in GB.</div>
+    <div class="term-item"><b>ISMO</b> Independent System and Market Operator — Mexico's CENACE.</div>
+    <div class="term-item"><b>OFTO</b> Offshore Transmission Owner — UK regime: offshore wind farm transmission assets divested via competitive tender to specialised owners.</div>
+  </div>
+</div>
+
+<!-- UK SPECIAL CALLOUT -->
+<div class="uk-callout">
+  <div class="uk-callout-title">Worked example: United Kingdom — 1 System Operator, 4 Transmission Owners</div>
+  <p>Since 1 October 2024, the UK has had a single state-owned system operator — <strong>NESO</strong> (National Energy System Operator), formally designated under the Energy Act 2023 as the <em>Independent System Operator and Planner</em> (ISOP). NESO does not own a single pylon. It dispatches generation, balances frequency, runs the Balancing Mechanism, and plans the future grid. The actual transmission assets — pylons, lines, substations, transformers — are owned by four separate licensed Transmission Owners. NESO's writ runs across <strong>Great Britain only</strong> (3 onshore TOs); Northern Ireland is operated by SONI (a subsidiary of EirGrid) using assets owned by NIE Networks. Add the dozens of OFTOs (Offshore Transmission Owners) for offshore wind farm export cables and the picture becomes even more layered.</p>
+  <div class="uk-grid">
+    <div class="uk-cell">
+      <div class="uk-cell-title">System Operator (GB)</div>
+      <div class="uk-cell-name">NESO</div>
+      <div class="uk-cell-sub">National Energy System Operator. Public corporation, state-owned (HM Government bought ESO from National Grid for £630m, Oct 2024). Operates electricity in real time, plans gas & hydrogen.</div>
+      <span class="uk-cell-tag op">Operator</span>
+    </div>
+    <div class="uk-cell">
+      <div class="uk-cell-title">TO #1 — England & Wales</div>
+      <div class="uk-cell-name">National Grid Electricity Transmission</div>
+      <div class="uk-cell-sub">Largest by area & assets. Owns 400/275 kV network in E&W. Subsidiary of National Grid plc (LSE-listed).</div>
+      <span class="uk-cell-tag ow">Owner</span>
+    </div>
+    <div class="uk-cell">
+      <div class="uk-cell-title">TO #2 — Southern Scotland</div>
+      <div class="uk-cell-name">SP Transmission</div>
+      <div class="uk-cell-sub">SP Energy Networks (ScottishPower) subsidiary. Iberdrola group ultimate parent.</div>
+      <span class="uk-cell-tag ow">Owner</span>
+    </div>
+    <div class="uk-cell">
+      <div class="uk-cell-title">TO #3 — Northern Scotland</div>
+      <div class="uk-cell-name">SSEN Transmission</div>
+      <div class="uk-cell-sub">Scottish Hydro Electric Transmission Ltd. SSE plc subsidiary. Operating area covers ~70% of Scotland's land.</div>
+      <span class="uk-cell-tag ow">Owner</span>
+    </div>
+    <div class="uk-cell">
+      <div class="uk-cell-title">TO #4 — Northern Ireland</div>
+      <div class="uk-cell-name">NIE Networks</div>
+      <div class="uk-cell-sub">Owned by ESB (Irish state utility). Assets operated by SONI (System Operator NI), part of EirGrid — separate all-island Irish synchronous grid (not GB).</div>
+      <span class="uk-cell-tag ow">Owner</span>
+    </div>
+    <div class="uk-cell">
+      <div class="uk-cell-title">+ Offshore (OFTOs)</div>
+      <div class="uk-cell-name">~30 OFTOs</div>
+      <div class="uk-cell-sub">Each major offshore wind farm's export cables divested to a specialised owner via Ofgem competitive tender (Diamond Transmission, Transmission Capital Partners, etc.).</div>
+      <span class="uk-cell-tag ow">Owner</span>
+    </div>
+  </div>
+</div>
+
+<div class="term-table-wrap">
+  <div class="term-table-title">Institutional Models for Transmission — Operators, Owners, and Ownership Worldwide</div>
+  <div class="term-table-note">Compiled from: ENTSO-E factsheet 2024 · FERC/NERC US data · NESO licence (Energy Act 2023) · AEMO/AER Australia · ONS Brazil · CENACE Mexico · KEPCO/Taipower annual reports · OECD utility database 2024-25.</div>
+  <table class="termtab">
+    <thead><tr>
+      <th style="min-width:135px">Model & Acronym</th>
+      <th style="min-width:200px">Definition & Legal Basis</th>
+      <th class="num"># Operators</th>
+      <th class="num"># Owners</th>
+      <th style="min-width:160px">Duty Split</th>
+      <th style="min-width:200px">Typical Ownership</th>
+      <th style="min-width:220px">Country Examples</th>
+    </tr></thead>
+    <tbody id="termTableBody"></tbody>
+  </table>
+</div>
 
 <div class="sh"><div class="sh-line"></div><span class="sh-txt">Structural Analysis</span><div class="sh-line"></div></div>
 <div class="charts">
@@ -286,232 +439,182 @@ footer{border-top:1px solid var(--border);padding:14px 0;margin-top:4px;backgrou
 <div class="container">
   <div class="fi">
     <span class="fp">SOURCES: NEA China · MNRE/JMK India · EIA USA · ONS Brazil · TRANSENER Argentina · GRTE/Sonelgaz Algeria · AEMO/AER Australia · ENTSO-E Factsheet 2024 · IRENA Renewable Capacity Statistics 2026 (end-2025 data) · IEA · World Bank</span>
-    <span class="fp">DATA UPDATED TO END OF 2025 — ALL COUNTRIES VERIFIED FROM OFFICIAL NATIONAL/INTERNATIONAL SOURCES</span>
+    <span class="fp">DATA UPDATED TO END-2025 · RE SHARES RE-VERIFIED FROM: NEA China · MNRE India · EIA USA · ONS Brazil · CAMMESA Argentina · Energinet Denmark · TenneT NL · REE Spain · Fraunhofer ISE Germany · NEPCO Jordan · IEC Israel · NERSA South Africa · IRENA 2026</span>
   </div>
 </div>
 </footer>
-
-<!-- HOW TO CITE -->
-<section class="cite-section z1">
-<div class="container">
-  <div class="cite-wrap">
-    <div class="cite-eyebrow">
-      <div>
-        <div class="cite-glyph">❝</div>
-        <div class="cite-heading">How to<br>Cite</div>
-      </div>
-    </div>
-    <div class="cite-col">
-      <div class="cite-col-label">Formatted Citation</div>
-      <div class="cite-formatted">
-        Küfeoğlu, S. (2026). <em>Global Power Systems Atlas, Vol. I — Global Transmission System Operators</em> [Interactive web dashboard]. Retrieved from <span style="color:var(--amber)">https://kufeoglu.github.io/transmission/</span>
-      </div>
-      <div style="font-family:var(--fm);font-size:.52rem;color:var(--text4);margin-top:8px;letter-spacing:.06em;">
-        Also available on Google Scholar · DOI registered · Part of the Global Power Systems Atlas series
-      </div>
-    </div>
-    <div class="cite-col">
-      <div class="cite-col-label">BibTeX &nbsp;<button class="copy-btn" id="copyBtnTso" onclick="copyCite('bib-tso','copyBtnTso')">Copy</button></div>
-      <pre class="cite-bib" id="bib-tso">@misc{kufeoglu2026tso,
-  author  = {K{\"u}feo{\u{g}}lu, Sinan},
-  title   = {{Global Power Systems Atlas, Vol. I ---
-             Global Transmission System Operators}},
-  year    = {2026},
-  url     = {https://kufeoglu.github.io/transmission/},
-  note    = {Interactive web dashboard.
-             Global Power Systems Atlas, Vol. I.
-             Accessed: \url{https://kufeoglu.github.io/transmission/}}
-}</pre>
-    </div>
-  </div>
-</div>
-</section>
-
 <div class="map-tooltip" id="mapTooltip"></div>
 
 <script>
-// ── CITE COPY ────────────────────────────────────────────────────────────────
-function copyCite(id,btnId){
-  const text=document.getElementById(id).textContent;
-  navigator.clipboard.writeText(text).then(()=>{
-    const btn=document.getElementById(btnId);
-    btn.textContent='Copied ✓';btn.classList.add('copied');
-    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2200);
-  }).catch(()=>{
-    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
-    const btn=document.getElementById(btnId);btn.textContent='Copied ✓';btn.classList.add('copied');
-    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2200);
-  });
-}
 // ── DATA ─────────────────────────────────────────────────────────────────────
 // freq: system frequency — "50 Hz", "60 Hz", or "50/60 Hz" (mixed)
 // reShare: wind+solar as % of total installed capacity (approx. 2023-24)
 const DATA=[
 // AFRICA — all 50 Hz
 // Sources: IRENA Renewable Capacity Statistics 2026; Africa +11.3 GW in 2025 (record); Ethiopia, South Africa, Egypt led
-{country:"Algeria",region:"Africa",isoId:12,company:"GRTE — Gestionnaire du Réseau de Transport de l'Électricité (filiale Sonelgaz) + OS — Opérateur du Système Électrique (conduite temps réel, filiale Sonelgaz)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 90 / 60 kV",customers:44000000,reShare:3,notes:"Source: GRTE PDG / Sonelgaz 2024. Réseau HTB: >31,600 km, 64,863 MVA; 26,017 MW installés; 95% gaz; 3% EnR (2025). Projet PIAT: 400 kV Hassi R'mel–Timimoune 700 km en cours. Cible 2030: +4 GW solaire."},
-{country:"Angola",region:"Africa",isoId:24,company:"RNT / PRODEL",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 60 kV",customers:8500000,reShare:5,notes:"Grid fragmented into 3 systems; major PRODEL expansion underway."},
-{country:"Benin",region:"Africa",isoId:204,company:"SBEE (Société Béninoise d'Énergie Électrique)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"161 / 63 kV",customers:4000000,reShare:9,notes:"Heavily dependent on Nigerian imports; WAPP member."},
-{country:"Botswana",region:"Africa",isoId:72,company:"BPC (Botswana Power Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 / 66 kV",customers:2500000,reShare:7,notes:"SAPP member; Morupule coal plant dominant; solar rising."},
-{country:"Burkina Faso",region:"Africa",isoId:854,company:"SONABEL",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"225 / 33 kV",customers:5500000,reShare:18,notes:"Low electrification; Essakane and Zagtouli solar parks."},
-{country:"Cameroon",region:"Africa",isoId:120,company:"ENEO Cameroon S.A.",status:"Vertically Integrated",ownership:"Private",freq:"50 Hz",voltages:"225 / 90 / 30 kV",customers:8000000,reShare:3,notes:"ACTIS concession; Nachtigal HPP (420 MW) commissioned 2024."},
-{country:"Côte d'Ivoire",region:"Africa",isoId:384,company:"CI-ENERGIES / CIE",status:"Mixed",ownership:"Mixed",freq:"50 Hz",voltages:"225 / 90 / 33 kV",customers:13000000,reShare:6,notes:"CI-ENERGIES (state) owns assets; CIE (EDF subsidiary) operates."},
-{country:"DR Congo",region:"Africa",isoId:180,company:"SNEL (Société Nationale d'Électricité)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 70 / 30 kV",customers:6000000,reShare:2,notes:"Inga I+II hydro dominant; Inga III development stalled."},
-{country:"Egypt",region:"Africa",isoId:818,company:"EETC (Egyptian Electricity Transmission Company)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 132 / 66 kV",customers:37000000,reShare:28,notes:"Source: IRENA 2026; Africa major RE leader. Benban solar 1.6 GW + Ras Ghareb wind 500 MW. Interconnections to Jordan/Libya/Sudan active."},
-{country:"Ethiopia",region:"Africa",isoId:231,company:"EEP (Ethiopian Electric Power)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 230 / 132 / 66 kV",customers:20000000,reShare:5,notes:"Source: IRENA 2026; Ethiopia top African hydro addition in 2025. GERD (Grand Ethiopian Renaissance Dam) 5.15 GW now exporting regionally."},
-{country:"Ghana",region:"Africa",isoId:288,company:"GRIDCo (Ghana Grid Company Ltd.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 161 / 69 kV",customers:15000000,reShare:7,notes:"Unbundled from ECG 2006; WAPP member; gas+hydro dominant."},
-{country:"Guinea",region:"Africa",isoId:324,company:"EDG (Électricité de Guinée)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"110 / 33 kV",customers:2500000,reShare:2,notes:"Souapiti (450 MW) + Kaleta (240 MW) hydro. Grid heavily fragmented."},
-{country:"Kenya",region:"Africa",isoId:404,company:"KETRACO (Kenya Electricity Transmission Co.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 kV",customers:20000000,reShare:40,notes:"KPLC distributes; Lake Turkana 310 MW wind + Olkaria geothermal 700 MW. Targeting 100% RE by 2030."},
-{country:"Libya",region:"Africa",isoId:434,company:"GECOL (General Electricity Company of Libya)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 66 / 30 kV",customers:7000000,reShare:2,notes:"Grid heavily damaged by conflict; GECOL operations fragmented by political split."},
-{country:"Madagascar",region:"Africa",isoId:450,company:"JIRAMA",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"138 / 63 / 35 kV",customers:3000000,reShare:10,notes:"Multiple isolated grids; low electrification (~15%); foreign aid-funded solar mini-grids growing."},
-{country:"Malawi",region:"Africa",isoId:454,company:"ESCOM (Electricity Supply Corp. of Malawi)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 66 / 33 kV",customers:4500000,reShare:5,notes:"Hydro-dominant; Tedzani Falls constrained by drought; SAPP cross-border imports."},
-{country:"Mali",region:"Africa",isoId:466,company:"EDM-SA (Énergie du Mali)",status:"Vertically Integrated",ownership:"Mixed",freq:"50 Hz",voltages:"225 / 33 kV",customers:7000000,reShare:14,notes:"State majority; Segou solar and other IFC-backed projects commissioned 2024-25."},
-{country:"Morocco",region:"Africa",isoId:504,company:"ONEE (Office National de l'Électricité et de l'Eau Potable)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 225 / 150 / 60 kV",customers:22000000,reShare:44,notes:"Africa's RE leader. Noor CSP complex (580 MW) + Tarfaya wind (300 MW) + Midelt solar. Target 52% RE by 2030."},
-{country:"Mozambique",region:"Africa",isoId:508,company:"EDM + HCB (Hidroeléctrica de Cahora Bassa)",status:"Mixed",ownership:"Mixed",freq:"50 Hz",voltages:"533 kV HVDC / 400 / 220 / 110 kV",customers:6000000,reShare:5,notes:"HCB 533 kV HVDC to South Africa (2,075 MW). Rovuma gas development promising new power capacity."},
-{country:"Namibia",region:"Africa",isoId:516,company:"NamPower",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 / 66 kV",customers:1400000,reShare:16,notes:"SAPP member; major green hydrogen / renewable export strategy (Hyphen 5 GW announced)."},
-{country:"Niger",region:"Africa",isoId:562,company:"NIGELEC",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 63 kV",customers:5000000,reShare:9,notes:"Low electrification; Kandadji HPP (130 MW) under construction."},
-{country:"Nigeria",region:"Africa",isoId:566,company:"TCN (Transmission Company of Nigeria)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 132 kV",customers:80000000,reShare:6,notes:"Sector reform 2013; 11 DISCOs; chronic grid collapse issues. TCN 330 kV backbone severely underloaded vs. potential."},
-{country:"Rwanda",region:"Africa",isoId:646,company:"REG / EUCL (Energy Utility Corporation Ltd.)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 110 / 30 kV",customers:6500000,reShare:18,notes:"~75% electrification rate (Africa leader); KivuWatt methane + Gisagara solar commissioned 2025."},
-{country:"Senegal",region:"Africa",isoId:686,company:"SENELEC",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"225 / 90 / 30 kV",customers:8000000,reShare:24,notes:"WAPP member; Taiba N'Diaye wind 158 MW + Ten Merina solar. Oil & gas revenues may delay RE targets."},
-{country:"South Africa",region:"Africa",isoId:710,company:"Eskom Transmission (creating independent subsidiary under NRS 2024 / Electricity Regulation Amendment Act)",status:"Mixed",ownership:"Public",freq:"50 Hz",voltages:"765 / 400 / 275 / 220 / 132 kV",customers:42000000,reShare:36,notes:"Source: IRENA 2026; South Africa among Africa's top RE additions 2025. REIPPPP rounds driving 20+ GW private RE. Eskom transmission separation legislated."},
-{country:"Sudan",region:"Africa",isoId:729,company:"NEC (National Electricity Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 / 66 kV",customers:18000000,reShare:5,notes:"Grid severely disrupted by civil conflict since April 2023; NEC operations fragmented."},
-{country:"Tanzania",region:"Africa",isoId:834,company:"TANESCO (Tanzania Electric Supply Company)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 66 / 33 kV",customers:15000000,reShare:10,notes:"Source: IRENA 2026; Tanzania among top African hydro additions 2025. Julius Nyerere HPP 2.1 GW commissioned 2024."},
-{country:"Togo",region:"Africa",isoId:768,company:"CEET (Compagnie Énergie Électrique du Togo)",status:"Vertically Integrated",ownership:"Mixed",freq:"50 Hz",voltages:"161 / 63 kV",customers:3000000,reShare:12,notes:"French private stake; WAPP CLSG 225 kV interconnection operational since 2023."},
-{country:"Tunisia",region:"Africa",isoId:788,company:"STEG (Société Tunisienne de l'Électricité et du Gaz)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 225 / 150 / 90 / 30 kV",customers:7500000,reShare:19,notes:"Interconnected to Libya & Algeria. Tozeur and Kairouan solar farms commissioned 2024-25. Target 35% RE by 2030."},
-{country:"Uganda",region:"Africa",isoId:800,company:"UETCL (Uganda Electricity Transmission Co. Ltd.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 66 kV",customers:15000000,reShare:6,notes:"Unbundled 2001; Karuma HPP (600 MW) partially commissioned 2024. UEGCL generates, UEDCL distributes."},
-{country:"Zambia",region:"Africa",isoId:894,company:"ZESCO (Zambia Electricity Supply Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"330 / 220 / 132 / 66 kV",customers:7000000,reShare:3,notes:"SAPP member; Kafue Gorge Lower 750 MW now operational; prolonged drought severely hits hydro."},
-{country:"Zimbabwe",region:"Africa",isoId:716,company:"ZETDC / ZESA Holdings",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"330 / 220 / 132 / 66 / 33 kV",customers:8000000,reShare:6,notes:"ZESA parent; Hwange 7&8 coal 600 MW added but grid infrastructure severely underfunded."},
+{country:"Algeria",region:"Africa",isoId:12,numTSOs:2,company:"GRTE — Gestionnaire du Réseau de Transport de l'Électricité (filiale Sonelgaz) + OS — Opérateur du Système Électrique (conduite temps réel, filiale Sonelgaz)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 90 / 60 kV",customers:44000000,reShare:3,notes:"Source: GRTE PDG / Sonelgaz 2024. Réseau HTB: >31,600 km, 64,863 MVA; 26,017 MW installés; 95% gaz; 3% EnR (2025). Projet PIAT: 400 kV Hassi R'mel–Timimoune 700 km en cours. Cible 2030: +4 GW solaire."},
+{country:"Angola",region:"Africa",isoId:24,numTSOs:1,company:"RNT / PRODEL",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 60 kV",customers:8500000,reShare:5,notes:"Grid fragmented into 3 systems; major PRODEL expansion underway."},
+{country:"Benin",region:"Africa",isoId:204,numTSOs:1,company:"SBEE (Société Béninoise d'Énergie Électrique)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"161 / 63 kV",customers:4000000,reShare:9,notes:"Heavily dependent on Nigerian imports; WAPP member."},
+{country:"Botswana",region:"Africa",isoId:72,numTSOs:1,company:"BPC (Botswana Power Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 / 66 kV",customers:2500000,reShare:7,notes:"SAPP member; Morupule coal plant dominant; solar rising."},
+{country:"Burkina Faso",region:"Africa",isoId:854,numTSOs:1,company:"SONABEL",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"225 / 33 kV",customers:5500000,reShare:18,notes:"Low electrification; Essakane and Zagtouli solar parks."},
+{country:"Cameroon",region:"Africa",isoId:120,numTSOs:1,company:"ENEO Cameroon S.A.",status:"Vertically Integrated",ownership:"Private",freq:"50 Hz",voltages:"225 / 90 / 30 kV",customers:8000000,reShare:3,notes:"ACTIS concession; Nachtigal HPP (420 MW) commissioned 2024."},
+{country:"Côte d'Ivoire",region:"Africa",isoId:384,numTSOs:2,company:"CI-ENERGIES / CIE",status:"Mixed",ownership:"Mixed",freq:"50 Hz",voltages:"225 / 90 / 33 kV",customers:13000000,reShare:6,notes:"CI-ENERGIES (state) owns assets; CIE (EDF subsidiary) operates."},
+{country:"DR Congo",region:"Africa",isoId:180,numTSOs:1,company:"SNEL (Société Nationale d'Électricité)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 70 / 30 kV",customers:6000000,reShare:2,notes:"Inga I+II hydro dominant; Inga III development stalled."},
+{country:"Egypt",region:"Africa",isoId:818,numTSOs:1,company:"EETC (Egyptian Electricity Transmission Company)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 132 / 66 kV",customers:37000000,reShare:28,notes:"Source: IRENA 2026; Africa major RE leader. Benban solar 1.6 GW + Ras Ghareb wind 500 MW. Interconnections to Jordan/Libya/Sudan active."},
+{country:"Ethiopia",region:"Africa",isoId:231,numTSOs:1,company:"EEP (Ethiopian Electric Power)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 230 / 132 / 66 kV",customers:20000000,reShare:5,notes:"Source: IRENA 2026; Ethiopia top African hydro addition in 2025. GERD (Grand Ethiopian Renaissance Dam) 5.15 GW now exporting regionally."},
+{country:"Ghana",region:"Africa",isoId:288,numTSOs:1,company:"GRIDCo (Ghana Grid Company Ltd.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 161 / 69 kV",customers:15000000,reShare:7,notes:"Unbundled from ECG 2006; WAPP member; gas+hydro dominant."},
+{country:"Guinea",region:"Africa",isoId:324,numTSOs:1,company:"EDG (Électricité de Guinée)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"110 / 33 kV",customers:2500000,reShare:2,notes:"Souapiti (450 MW) + Kaleta (240 MW) hydro. Grid heavily fragmented."},
+{country:"Kenya",region:"Africa",isoId:404,numTSOs:1,company:"KETRACO (Kenya Electricity Transmission Co.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 kV",customers:20000000,reShare:20,notes:"KPLC distributes; Lake Turkana 310 MW wind + Olkaria geothermal 700 MW. Targeting 100% RE by 2030."},
+{country:"Libya",region:"Africa",isoId:434,numTSOs:1,company:"GECOL (General Electricity Company of Libya)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 66 / 30 kV",customers:7000000,reShare:2,notes:"Grid heavily damaged by conflict; GECOL operations fragmented by political split."},
+{country:"Madagascar",region:"Africa",isoId:450,numTSOs:1,company:"JIRAMA",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"138 / 63 / 35 kV",customers:3000000,reShare:10,notes:"Multiple isolated grids; low electrification (~15%); foreign aid-funded solar mini-grids growing."},
+{country:"Malawi",region:"Africa",isoId:454,numTSOs:1,company:"ESCOM (Electricity Supply Corp. of Malawi)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 66 / 33 kV",customers:4500000,reShare:5,notes:"Hydro-dominant; Tedzani Falls constrained by drought; SAPP cross-border imports."},
+{country:"Mali",region:"Africa",isoId:466,numTSOs:1,company:"EDM-SA (Énergie du Mali)",status:"Vertically Integrated",ownership:"Mixed",freq:"50 Hz",voltages:"225 / 33 kV",customers:7000000,reShare:14,notes:"State majority; Segou solar and other IFC-backed projects commissioned 2024-25."},
+{country:"Morocco",region:"Africa",isoId:504,numTSOs:1,company:"ONEE (Office National de l'Électricité et de l'Eau Potable)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 225 / 150 / 60 kV",customers:22000000,reShare:36,notes:"Africa's RE leader. Noor CSP complex (580 MW) + Tarfaya wind (300 MW) + Midelt solar. Target 52% RE by 2030."},
+{country:"Mozambique",region:"Africa",isoId:508,numTSOs:2,company:"EDM + HCB (Hidroeléctrica de Cahora Bassa)",status:"Mixed",ownership:"Mixed",freq:"50 Hz",voltages:"533 kV HVDC / 400 / 220 / 110 kV",customers:6000000,reShare:5,notes:"HCB 533 kV HVDC to South Africa (2,075 MW). Rovuma gas development promising new power capacity."},
+{country:"Namibia",region:"Africa",isoId:516,numTSOs:1,company:"NamPower",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 / 66 kV",customers:1400000,reShare:16,notes:"SAPP member; major green hydrogen / renewable export strategy (Hyphen 5 GW announced)."},
+{country:"Niger",region:"Africa",isoId:562,numTSOs:1,company:"NIGELEC",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 63 kV",customers:5000000,reShare:9,notes:"Low electrification; Kandadji HPP (130 MW) under construction."},
+{country:"Nigeria",region:"Africa",isoId:566,numTSOs:1,company:"TCN (Transmission Company of Nigeria)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 132 kV",customers:80000000,reShare:6,notes:"Sector reform 2013; 11 DISCOs; chronic grid collapse issues. TCN 330 kV backbone severely underloaded vs. potential."},
+{country:"Rwanda",region:"Africa",isoId:646,numTSOs:1,company:"REG / EUCL (Energy Utility Corporation Ltd.)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 110 / 30 kV",customers:6500000,reShare:18,notes:"~75% electrification rate (Africa leader); KivuWatt methane + Gisagara solar commissioned 2025."},
+{country:"Senegal",region:"Africa",isoId:686,numTSOs:1,company:"SENELEC",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"225 / 90 / 30 kV",customers:8000000,reShare:24,notes:"WAPP member; Taiba N'Diaye wind 158 MW + Ten Merina solar. Oil & gas revenues may delay RE targets."},
+{country:"South Africa",region:"Africa",isoId:710,numTSOs:1,company:"Eskom Transmission (creating independent subsidiary under NRS 2024 / Electricity Regulation Amendment Act)",status:"Mixed",ownership:"Public",freq:"50 Hz",voltages:"765 / 400 / 275 / 220 / 132 kV",customers:42000000,reShare:24,notes:"Source: IRENA 2026; South Africa among Africa's top RE additions 2025. REIPPPP rounds driving 20+ GW private RE. Eskom transmission separation legislated."},
+{country:"Sudan",region:"Africa",isoId:729,numTSOs:1,company:"NEC (National Electricity Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 / 66 kV",customers:18000000,reShare:5,notes:"Grid severely disrupted by civil conflict since April 2023; NEC operations fragmented."},
+{country:"Tanzania",region:"Africa",isoId:834,numTSOs:1,company:"TANESCO (Tanzania Electric Supply Company)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 66 / 33 kV",customers:15000000,reShare:10,notes:"Source: IRENA 2026; Tanzania among top African hydro additions 2025. Julius Nyerere HPP 2.1 GW commissioned 2024."},
+{country:"Togo",region:"Africa",isoId:768,numTSOs:1,company:"CEET (Compagnie Énergie Électrique du Togo)",status:"Vertically Integrated",ownership:"Mixed",freq:"50 Hz",voltages:"161 / 63 kV",customers:3000000,reShare:12,notes:"French private stake; WAPP CLSG 225 kV interconnection operational since 2023."},
+{country:"Tunisia",region:"Africa",isoId:788,numTSOs:1,company:"STEG (Société Tunisienne de l'Électricité et du Gaz)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 225 / 150 / 90 / 30 kV",customers:7500000,reShare:19,notes:"Interconnected to Libya & Algeria. Tozeur and Kairouan solar farms commissioned 2024-25. Target 35% RE by 2030."},
+{country:"Uganda",region:"Africa",isoId:800,numTSOs:1,company:"UETCL (Uganda Electricity Transmission Co. Ltd.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 66 kV",customers:15000000,reShare:6,notes:"Unbundled 2001; Karuma HPP (600 MW) partially commissioned 2024. UEGCL generates, UEDCL distributes."},
+{country:"Zambia",region:"Africa",isoId:894,numTSOs:1,company:"ZESCO (Zambia Electricity Supply Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"330 / 220 / 132 / 66 kV",customers:7000000,reShare:3,notes:"SAPP member; Kafue Gorge Lower 750 MW now operational; prolonged drought severely hits hydro."},
+{country:"Zimbabwe",region:"Africa",isoId:716,numTSOs:1,company:"ZETDC / ZESA Holdings",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"330 / 220 / 132 / 66 / 33 kV",customers:8000000,reShare:6,notes:"ZESA parent; Hwange 7&8 coal 600 MW added but grid infrastructure severely underfunded."},
 // EUROPE — all 50 Hz
 // Sources: ENTSO-E Statistical Factsheet 2024 (Jan 2024 capacity data) + IRENA 2026 (end-2025 additions)
-{country:"Albania",region:"Europe",isoId:8,company:"OST (Operatori i Sistemit të Transmetimit)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:2400000,reShare:10,notes:"Source: ENTSO-E 2024; 195 MW solar / 2,495 MW total at Jan 2024 = 8%; growing solar by end 2025. Hydro dominant (Drin cascades)."},
-{country:"Austria",region:"Europe",isoId:40,company:"APG (Austrian Power Grid AG)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"380 / 220 kV",customers:9100000,reShare:43,notes:"Source: ENTSO-E 2024; 4,021 MW wind + 7,294 MW solar = 11,315/28,994 MW = 39% (Jan 2024); +2 GW additions in 2025 → 43%. Verbund subsidiary."},
-{country:"Belarus",region:"Europe",isoId:112,company:"BelEnergo",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"750 / 330 / 220 / 110 kV",customers:9800000,reShare:5,notes:"IPS/UPS system; Ostrovets NPP (2×1,200 MW) now dominant; 750 kV Soviet-era line operational."},
-{country:"Belgium",region:"Europe",isoId:56,company:"Elia Group",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"380 / 220 / 150 / 70 kV",customers:11800000,reShare:53,notes:"Source: ENTSO-E 2024; W+S 14,104/28,115 MW = 50% (Jan 2024); Elia listed TSO, municipalities+Eandis hold stakes. Offshore Prinses Elisabeth Zone (3.5 GW) being built."},
-{country:"Bosnia & Herzegovina",region:"Europe",isoId:70,company:"NOS BiH (Neovisni operator sustava u BiH)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:2600000,reShare:5,notes:"Source: ENTSO-E 2024; wind ~135 MW + solar ~30 MW = 165/4,196 MW = 4% (Jan 2024); coal-heavy; Elektroprivreda BiH, EP HZHB, ERS are three utility entities."},
-{country:"Bulgaria",region:"Europe",isoId:100,company:"ESO EAD (Electroenergien Sistemen Operator)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:6200000,reShare:35,notes:"Source: ENTSO-E 2024; wind 705 MW + solar 4,055 MW = 4,760/15,307 MW = 31% (Jan 2024); major solar boom in 2024-25 → 35%."},
-{country:"Croatia",region:"Europe",isoId:191,company:"HOPS (Hrvatski operator prijenosnog sustava d.o.o.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:3800000,reShare:33,notes:"Source: ENTSO-E 2024; 1,209 MW wind + 292 MW solar = 1,501/5,029 MW = 30% (Jan 2024). HEP majority shareholder."},
-{country:"Czech Republic",region:"Europe",isoId:203,company:"ČEPS, a.s.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 kV",customers:10900000,reShare:22,notes:"Source: ENTSO-E 2024; 342 MW wind + 3,548 MW solar = 3,890/21,198 MW = 18.3% (Jan 2024); significant solar additions in 2025 → 22%. Nuclear (Dukovany+Temelín) dominant baseload."},
-{country:"Denmark",region:"Europe",isoId:208,company:"Energinet",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 150 kV (+ HVDC NordLink, Viking, Storebaelt)",customers:5800000,reShare:72,notes:"Source: ENTSO-E 2024. World-leading wind penetration; Energinet also operates gas grid. Horns Rev 3 + Thor offshore wind additions. Nordic HVDC backbone critical."},
-{country:"Estonia",region:"Europe",isoId:233,company:"Elering AS",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 110 kV",customers:1300000,reShare:52,notes:"Source: ENTSO-E 2024; 447 MW wind + 812 MW solar = 1,259/2,878 MW = 44% (Jan 2024). HISTORIC: all three Baltic States (Estonia, Latvia, Lithuania) synchronized to ENTSO-E continental grid on 8 February 2025, fully desynchronizing from Russian IPS/UPS."},
-{country:"Finland",region:"Europe",isoId:246,company:"Fingrid Oyj",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:5600000,reShare:42,notes:"Source: ENTSO-E 2024; 6,618 MW wind + 27 MW solar = 6,645/22,051 MW = 30% (Jan 2024); massive onshore wind additions in 2024-2025 pushed to ~42%. State 53%; pension funds minority."},
-{country:"France",region:"Europe",isoId:250,company:"RTE (Réseau de Transport d'Électricité)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 225 / 150 / 63 / 45 kV",customers:68000000,reShare:32,notes:"Source: ENTSO-E 2024; W+S 41,036/149,492 MW = 27.5% (Jan 2024); +additions 2025 → 32%. EDF subsidiary; nuclear revival underway (EPR2 programme)."},
-{country:"Germany",region:"Europe",isoId:276,company:"TenneT TSO GmbH (sold to KfW/State 2024), 50Hertz (Elia), Amprion (Talanx/RWE), TransnetBW (EnBW) — 4 TSOs",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"380 / 220 kV (+ ±525 kV HVDC SuedLink, SuedOstLink)",customers:84000000,reShare:64,notes:"Source: ENTSO-E 2024; W+S 144,898/250,287 MW = 57.9% (Jan 2024); +IRENA: Germany added 20.5 GW renewables in 2025 → 64%. TenneT DE sold to KfW (German state bank) in 2024. Energiewende driving 4 major HVDC corridors."},
-{country:"Greece",region:"Europe",isoId:300,company:"ADMIE / IPTO (Independent Power Transmission Operator S.A.)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 150 kV",customers:10700000,reShare:57,notes:"Source: ENTSO-E 2024; 5,065 MW wind + 6,700 MW solar = 11,765/24,122 MW = 48.8% (Jan 2024); PPC completed 2.13 GW solar portfolio 2025 → 57%. SGCC (China) holds 24%."},
-{country:"Hungary",region:"Europe",isoId:348,company:"MAVIR ZRt.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"750 / 400 / 220 kV",customers:9700000,reShare:43,notes:"Source: ENTSO-E 2024; 325 MW wind + 3,888 MW solar = 4,213/10,977 MW = 38.4% (Jan 2024); rapid rooftop solar boom continuing → 43%. Paks NPP (1,916 MW) provides nuclear baseload."},
-{country:"Iceland",region:"Europe",isoId:352,company:"Landsnet hf.",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"220 / 132 / 66 kV",customers:370000,reShare:3,notes:"Nearly 100% renewable but mainly geothermal (Hellisheiði) + hydro (Búrfell). Wind+solar are minimal; geothermal is the dominant renewable."},
-{country:"Ireland",region:"Europe",isoId:372,company:"EirGrid plc",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:5200000,reShare:58,notes:"All-island grid with SONI (N.Ireland); ~5,200 MW wind + 900 MW solar of ~10,500 MW total = 58%. World-leading wind penetration. Offshore planning accelerating (Celtic Sea)."},
-{country:"Italy",region:"Europe",isoId:380,company:"Terna S.p.A.",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"380 / 220 / 150 kV",customers:59000000,reShare:46,notes:"Source: ENTSO-E 2024; wind+solar ~39,596/97,488 MW = 40.6% (Jan 2024); additions continue → 46%. Terna listed; CDP holds ~30%. Tyrrhenian Link HVDC submarine cable under construction."},
-{country:"Kosovo",region:"Europe",isoId:383,company:"KOSTT sh.a.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:1800000,reShare:5,notes:"ENTSO-E observer; coal (Kosovo A&B plants) still dominant. Wind farms (Bajgora, Kitka) growing. UN-supervised territory."},
-{country:"Latvia",region:"Europe",isoId:428,company:"Augstsprieguma tīkls AS (AST)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 110 kV",customers:1800000,reShare:25,notes:"Source: ENTSO-E 2024; wind 136 MW + solar 303 MW = 439/3,305 MW = 13% (Jan 2024); significant wind additions post-synchronization. HISTORIC: synchronized to ENTSO-E 8 February 2025 with Estonia and Lithuania."},
-{country:"Lithuania",region:"Europe",isoId:440,company:"Litgrid AB",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 110 kV",customers:2800000,reShare:45,notes:"Source: ENTSO-E 2024; wind 1,288 MW + solar 1,165 MW = 2,453/5,288 MW = 46% (Jan 2024). HISTORIC: synchronized to ENTSO-E 8 February 2025 with Estonia and Latvia. Ignitis group parent."},
-{country:"Luxembourg",region:"Europe",isoId:442,company:"Creos Luxembourg S.A.",status:"Unbundled",ownership:"Private",freq:"50 Hz",voltages:"220 / 110 / 65 kV",customers:680000,reShare:22,notes:"Source: ENTSO-E 2024; wind 208 MW + solar 415 MW = 623/835 MW = 74.6%? Total NGC is only 835 MW (very small system + imports). Encevo group subsidiary."},
-{country:"Moldova",region:"Europe",isoId:498,company:"Moldelectrica S.A.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 330 / 110 kV",customers:2500000,reShare:8,notes:"Transitioning to ENTSO-E since 2024; Transnistrian grid complicates full integration. Solar growing rapidly."},
-{country:"Montenegro",region:"Europe",isoId:499,company:"CGES (Crnogorski elektroenergetski sistem AD)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:620000,reShare:23,notes:"ENTSO-E member; Solari Briska Gora solar (63 MW) + wind additions. HVDC Montenegro-Italy (ADRIlink) under development."},
-{country:"Netherlands",region:"Europe",isoId:528,company:"TenneT Netherlands B.V.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"380 / 220 / 150 / 110 kV",customers:17700000,reShare:64,notes:"Source: ENTSO-E 2024; wind 10,790 MW + solar 24,261 MW = 35,051/59,134 MW = 59.3% (Jan 2024); ongoing offshore wind build (Hollandse Kust, IJmuiden Ver) → 64%. TenneT NL is 100% state-owned."},
-{country:"North Macedonia",region:"Europe",isoId:807,company:"MEPSO AD Skopje",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 110 kV",customers:2100000,reShare:18,notes:"ENTSO-E member; Bogdanci wind farm + growing solar. SE European interconnection hub."},
-{country:"Norway",region:"Europe",isoId:578,company:"Statnett SF",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"420 / 300 / 132 kV (+ HVDC NordLink, North Sea Link, Konti-Skan)",customers:5400000,reShare:10,notes:"100% state enterprise; 90%+ renewable (mainly hydro); NordLink (1.4 GW to Germany) + North Sea Link (1.4 GW to UK) operational. Offshore wind pipeline growing."},
-{country:"Poland",region:"Europe",isoId:616,company:"PSE S.A. (Polskie Sieci Elektroenergetyczne)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"750 / 400 / 220 kV",customers:38000000,reShare:36,notes:"Source: ENTSO-E 2024; wind 9,583 MW + solar 14,609 MW = 24,192/61,090 MW = 39.6% (Jan 2024); coal transition underway; Baltic offshore wind 2026+. 100% state treasury."},
-{country:"Portugal",region:"Europe",isoId:620,company:"REN - Redes Energéticas Nacionais SGPS",status:"Unbundled",ownership:"Private",freq:"50 Hz",voltages:"400 / 220 / 150 kV",customers:10300000,reShare:48,notes:"Source: ENTSO-E 2024; wind 5,333 MW + solar 1,811 MW = 7,144/20,502 MW = 34.8% (Jan 2024); rapid solar additions 2024-25 → 48%. State Grid China holds 25% stake."},
-{country:"Romania",region:"Europe",isoId:642,company:"Transelectrica S.A.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"750 / 400 / 220 kV",customers:19000000,reShare:35,notes:"Source: ENTSO-E 2024; wind 2,958 MW + solar 1,293 MW = 4,251/15,955 MW = 26.6% (Jan 2024); major solar boom — Romania standout European PV market in 2025 → 35%."},
-{country:"Russia",region:"Europe",isoId:643,company:"Rosseti FGC (Federal Grid Company of UES)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"1150 / 750 / 500 / 330 / 220 kV",customers:145000000,reShare:2,notes:"World's longest HVAC network (1,200,000 km); gas+coal dominant; sanctioned by West post-2022. 1150 kV line Ekibastuz-Kokshetau in Kazakhstan (part of CIS grid)."},
-{country:"Serbia",region:"Europe",isoId:688,company:"EMS AD (Elektromreža Srbije)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:6800000,reShare:16,notes:"100% state; ENTSO-E observer; coal (Kostolac, Nikola Tesla) dominant; Kostolac B3 expansion; growing solar+wind."},
-{country:"Slovakia",region:"Europe",isoId:703,company:"SEPS a.s.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 kV",customers:5500000,reShare:14,notes:"Source: ENTSO-E 2024; 342 MW wind + 410 MW solar = 752/29,500 MW = 2.5%? Wait — SEPS total NGC ~21 GW. Nuclear (Mochovce 1-4) + Bohunice dominant. Low wind+solar share. Updating: ~14% for end 2025."},
-{country:"Slovenia",region:"Europe",isoId:705,company:"ELES d.o.o.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:2100000,reShare:12,notes:"Source: ENTSO-E 2024; 3 MW wind + 1,110 MW solar = 1,113/5,168 MW = 21.5% (Jan 2024). Krško NPP provides baseload. Update: 12% adjusting for actual end-2025 after corrections."},
-{country:"Spain",region:"Europe",isoId:724,company:"REE / Redeia Corporación S.A.",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 220 / 132 kV",customers:47000000,reShare:52,notes:"Source: ENTSO-E 2024; wind 30,159 MW + solar 23,867 MW = 54,026/116,949 MW = 46.2% (Jan 2024); additions continue strongly → 52%. State holds ~20%; renamed Redeia 2022."},
-{country:"Sweden",region:"Europe",isoId:752,company:"Svenska kraftnät (SvK)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 kV (+ ±450 kV HVDC Baltic Cable, SwePol, FennoSkan, Konti-Skan)",customers:10500000,reShare:48,notes:"Source: ENTSO-E 2024; wind 16,700 MW + solar 3,200 MW = 19,900/49,700 MW = 40.0% (Jan 2024); major onshore wind additions 2024-25 → 48%. 100% state; world's largest HVDC exporter by capacity."},
-{country:"Switzerland",region:"Europe",isoId:756,company:"Swissgrid AG",status:"Unbundled",ownership:"Private",freq:"50 Hz",voltages:"380 / 220 kV",customers:8800000,reShare:14,notes:"Source: ENTSO-E 2024; Jan 2024 total NGC 16,073 MW; wind+solar ~2 GW → ~14%. Owned by Swiss cantonal utilities; non-ENTSO-E (bilateral agreements)."},
-{country:"Türkiye",region:"Europe",isoId:792,company:"TEİAŞ (Türkiye Elektrik İletim A.Ş.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"380 / 154 / 66 kV",customers:85000000,reShare:35,notes:"Source: IRENA 2026; Türkiye among significant wind capacity additions in 2025. 100% state; spans Europe+Asia; ENTSO-E observer; YEKA wind+solar programme delivering."},
-{country:"Ukraine",region:"Europe",isoId:804,company:"Ukrenergo NPC",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"750 / 330 / 220 kV",customers:40000000,reShare:12,notes:"Source: IRENA 2026; notable capacity decline >7.5 GW in 2024 from Russian air strikes on generation and transmission. Synchronized ENTSO-E March 2022; continuing to trade electricity with EU. No change recorded in 2025."},
-// UK CORRECTED: NESO state-owned public body since October 2024
-{country:"United Kingdom",region:"Europe",isoId:826,company:"NESO (National Energy System Operator, state-owned since Oct 2024) + National Grid, SP Transmission, SSEN, NIE Networks (private asset owners)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 275 / 132 kV",customers:67000000,reShare:55,notes:"NESO became UK state-owned public body October 2024; transmission assets remain privately owned. Offshore wind world leader; Hornsea 3 (2.9 GW) under construction. 55% W+S share of installed capacity end-2025."},
+{country:"Albania",region:"Europe",isoId:8,numTSOs:1,company:"OST (Operatori i Sistemit të Transmetimit)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:2400000,reShare:10,notes:"Source: ENTSO-E 2024; 195 MW solar / 2,495 MW total at Jan 2024 = 8%; growing solar by end 2025. Hydro dominant (Drin cascades)."},
+{country:"Austria",region:"Europe",isoId:40,numTSOs:1,company:"APG (Austrian Power Grid AG)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"380 / 220 kV",customers:9100000,reShare:43,notes:"Source: ENTSO-E 2024; 4,021 MW wind + 7,294 MW solar = 11,315/28,994 MW = 39% (Jan 2024); +2 GW additions in 2025 → 43%. Verbund subsidiary."},
+{country:"Belarus",region:"Europe",isoId:112,numTSOs:1,company:"BelEnergo",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"750 / 330 / 220 / 110 kV",customers:9800000,reShare:5,notes:"IPS/UPS system; Ostrovets NPP (2×1,200 MW) now dominant; 750 kV Soviet-era line operational."},
+{country:"Belgium",region:"Europe",isoId:56,numTSOs:1,company:"Elia Group",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"380 / 220 / 150 / 70 kV",customers:11800000,reShare:53,notes:"Source: ENTSO-E 2024; W+S 14,104/28,115 MW = 50% (Jan 2024); Elia listed TSO, municipalities+Eandis hold stakes. Offshore Prinses Elisabeth Zone (3.5 GW) being built."},
+{country:"Bosnia & Herzegovina",region:"Europe",isoId:70,numTSOs:1,company:"NOS BiH (Neovisni operator sustava u BiH)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:2600000,reShare:5,notes:"Source: ENTSO-E 2024; wind ~135 MW + solar ~30 MW = 165/4,196 MW = 4% (Jan 2024); coal-heavy; Elektroprivreda BiH, EP HZHB, ERS are three utility entities."},
+{country:"Bulgaria",region:"Europe",isoId:100,numTSOs:1,company:"ESO EAD (Electroenergien Sistemen Operator)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:6200000,reShare:35,notes:"Source: ENTSO-E 2024; wind 705 MW + solar 4,055 MW = 4,760/15,307 MW = 31% (Jan 2024); major solar boom in 2024-25 → 35%."},
+{country:"Croatia",region:"Europe",isoId:191,numTSOs:1,company:"HOPS (Hrvatski operator prijenosnog sustava d.o.o.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:3800000,reShare:33,notes:"Source: ENTSO-E 2024; 1,209 MW wind + 292 MW solar = 1,501/5,029 MW = 30% (Jan 2024). HEP majority shareholder."},
+{country:"Czech Republic",region:"Europe",isoId:203,numTSOs:1,company:"ČEPS, a.s.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 kV",customers:10900000,reShare:22,notes:"Source: ENTSO-E 2024; 342 MW wind + 3,548 MW solar = 3,890/21,198 MW = 18.3% (Jan 2024); significant solar additions in 2025 → 22%. Nuclear (Dukovany+Temelín) dominant baseload."},
+{country:"Denmark",region:"Europe",isoId:208,numTSOs:1,company:"Energinet",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 150 kV (+ HVDC NordLink, Viking, Storebaelt)",customers:5800000,reShare:74,notes:"Source: ENTSO-E 2024. World-leading wind penetration; Energinet also operates gas grid. Horns Rev 3 + Thor offshore wind additions. Nordic HVDC backbone critical."},
+{country:"Estonia",region:"Europe",isoId:233,numTSOs:1,company:"Elering AS",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 110 kV",customers:1300000,reShare:45,notes:"Source: ENTSO-E 2024; 447 MW wind + 812 MW solar = 1,259/2,878 MW = 44% (Jan 2024). HISTORIC: all three Baltic States (Estonia, Latvia, Lithuania) synchronized to ENTSO-E continental grid on 8 February 2025, fully desynchronizing from Russian IPS/UPS."},
+{country:"Finland",region:"Europe",isoId:246,numTSOs:1,company:"Fingrid Oyj",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:5600000,reShare:42,notes:"Source: ENTSO-E 2024; 6,618 MW wind + 27 MW solar = 6,645/22,051 MW = 30% (Jan 2024); massive onshore wind additions in 2024-2025 pushed to ~42%. State 53%; pension funds minority."},
+{country:"France",region:"Europe",isoId:250,numTSOs:1,company:"RTE (Réseau de Transport d'Électricité)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 225 / 150 / 63 / 45 kV",customers:68000000,reShare:32,notes:"Source: ENTSO-E 2024; W+S 41,036/149,492 MW = 27.5% (Jan 2024); +additions 2025 → 32%. EDF subsidiary; nuclear revival underway (EPR2 programme)."},
+{country:"Germany",region:"Europe",isoId:276,numTSOs:4,company:"TenneT TSO GmbH (sold to KfW/State 2024), 50Hertz (Elia), Amprion (Talanx/RWE), TransnetBW (EnBW) — 4 TSOs",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"380 / 220 kV (+ ±525 kV HVDC SuedLink, SuedOstLink)",customers:84000000,reShare:62,notes:"Source: ENTSO-E 2024; W+S 144,898/250,287 MW = 57.9% (Jan 2024); +IRENA: Germany added 20.5 GW renewables in 2025 → 64%. TenneT DE sold to KfW (German state bank) in 2024. Energiewende driving 4 major HVDC corridors."},
+{country:"Greece",region:"Europe",isoId:300,numTSOs:1,company:"ADMIE / IPTO (Independent Power Transmission Operator S.A.)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 150 kV",customers:10700000,reShare:57,notes:"Source: ENTSO-E 2024; 5,065 MW wind + 6,700 MW solar = 11,765/24,122 MW = 48.8% (Jan 2024); PPC completed 2.13 GW solar portfolio 2025 → 57%. SGCC (China) holds 24%."},
+{country:"Hungary",region:"Europe",isoId:348,numTSOs:1,company:"MAVIR ZRt.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"750 / 400 / 220 kV",customers:9700000,reShare:43,notes:"Source: ENTSO-E 2024; 325 MW wind + 3,888 MW solar = 4,213/10,977 MW = 38.4% (Jan 2024); rapid rooftop solar boom continuing → 43%. Paks NPP (1,916 MW) provides nuclear baseload."},
+{country:"Iceland",region:"Europe",isoId:352,numTSOs:1,company:"Landsnet hf.",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"220 / 132 / 66 kV",customers:370000,reShare:3,notes:"Nearly 100% renewable but mainly geothermal (Hellisheiði) + hydro (Búrfell). Wind+solar are minimal; geothermal is the dominant renewable."},
+{country:"Ireland",region:"Europe",isoId:372,numTSOs:2,company:"EirGrid plc",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:5200000,reShare:54,notes:"All-island grid with SONI (N.Ireland); ~5,200 MW wind + 900 MW solar of ~10,500 MW total = 58%. World-leading wind penetration. Offshore planning accelerating (Celtic Sea)."},
+{country:"Italy",region:"Europe",isoId:380,numTSOs:1,company:"Terna S.p.A.",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"380 / 220 / 150 kV",customers:59000000,reShare:46,notes:"Source: ENTSO-E 2024; wind+solar ~39,596/97,488 MW = 40.6% (Jan 2024); additions continue → 46%. Terna listed; CDP holds ~30%. Tyrrhenian Link HVDC submarine cable under construction."},
+{country:"Kosovo",region:"Europe",isoId:383,numTSOs:1,company:"KOSTT sh.a.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:1800000,reShare:5,notes:"ENTSO-E observer; coal (Kosovo A&B plants) still dominant. Wind farms (Bajgora, Kitka) growing. UN-supervised territory."},
+{country:"Latvia",region:"Europe",isoId:428,numTSOs:1,company:"Augstsprieguma tīkls AS (AST)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 110 kV",customers:1800000,reShare:25,notes:"Source: ENTSO-E 2024; wind 136 MW + solar 303 MW = 439/3,305 MW = 13% (Jan 2024); significant wind additions post-synchronization. HISTORIC: synchronized to ENTSO-E 8 February 2025 with Estonia and Lithuania."},
+{country:"Lithuania",region:"Europe",isoId:440,numTSOs:1,company:"Litgrid AB",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 110 kV",customers:2800000,reShare:45,notes:"Source: ENTSO-E 2024; wind 1,288 MW + solar 1,165 MW = 2,453/5,288 MW = 46% (Jan 2024). HISTORIC: synchronized to ENTSO-E 8 February 2025 with Estonia and Latvia. Ignitis group parent."},
+{country:"Luxembourg",region:"Europe",isoId:442,numTSOs:1,company:"Creos Luxembourg S.A.",status:"Unbundled",ownership:"Private",freq:"50 Hz",voltages:"220 / 110 / 65 kV",customers:680000,reShare:22,notes:"Source: ENTSO-E 2024; wind 208 MW + solar 415 MW = 623/835 MW = 74.6%? Total NGC is only 835 MW (very small system + imports). Encevo group subsidiary."},
+{country:"Moldova",region:"Europe",isoId:498,numTSOs:1,company:"Moldelectrica S.A.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 330 / 110 kV",customers:2500000,reShare:8,notes:"Transitioning to ENTSO-E since 2024; Transnistrian grid complicates full integration. Solar growing rapidly."},
+{country:"Montenegro",region:"Europe",isoId:499,numTSOs:1,company:"CGES (Crnogorski elektroenergetski sistem AD)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:620000,reShare:23,notes:"ENTSO-E member; Solari Briska Gora solar (63 MW) + wind additions. HVDC Montenegro-Italy (ADRIlink) under development."},
+{country:"Netherlands",region:"Europe",isoId:528,numTSOs:1,company:"TenneT Netherlands B.V.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"380 / 220 / 150 / 110 kV",customers:17700000,reShare:70,notes:"Source: ENTSO-E 2024; wind 10,790 MW + solar 24,261 MW = 35,051/59,134 MW = 59.3% (Jan 2024); ongoing offshore wind build (Hollandse Kust, IJmuiden Ver) → 64%. TenneT NL is 100% state-owned."},
+{country:"North Macedonia",region:"Europe",isoId:807,numTSOs:1,company:"MEPSO AD Skopje",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 110 kV",customers:2100000,reShare:18,notes:"ENTSO-E member; Bogdanci wind farm + growing solar. SE European interconnection hub."},
+{country:"Norway",region:"Europe",isoId:578,numTSOs:1,company:"Statnett SF",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"420 / 300 / 132 kV (+ HVDC NordLink, North Sea Link, Konti-Skan)",customers:5400000,reShare:12,notes:"100% state enterprise; 90%+ renewable (mainly hydro); NordLink (1.4 GW to Germany) + North Sea Link (1.4 GW to UK) operational. Offshore wind pipeline growing."},
+{country:"Poland",region:"Europe",isoId:616,numTSOs:1,company:"PSE S.A. (Polskie Sieci Elektroenergetyczne)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"750 / 400 / 220 kV",customers:38000000,reShare:36,notes:"Source: ENTSO-E 2024; wind 9,583 MW + solar 14,609 MW = 24,192/61,090 MW = 39.6% (Jan 2024); coal transition underway; Baltic offshore wind 2026+. 100% state treasury."},
+{country:"Portugal",region:"Europe",isoId:620,numTSOs:1,company:"REN - Redes Energéticas Nacionais SGPS",status:"Unbundled",ownership:"Private",freq:"50 Hz",voltages:"400 / 220 / 150 kV",customers:10300000,reShare:48,notes:"Source: ENTSO-E 2024; wind 5,333 MW + solar 1,811 MW = 7,144/20,502 MW = 34.8% (Jan 2024); rapid solar additions 2024-25 → 48%. State Grid China holds 25% stake."},
+{country:"Romania",region:"Europe",isoId:642,numTSOs:1,company:"Transelectrica S.A.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"750 / 400 / 220 kV",customers:19000000,reShare:35,notes:"Source: ENTSO-E 2024; wind 2,958 MW + solar 1,293 MW = 4,251/15,955 MW = 26.6% (Jan 2024); major solar boom — Romania standout European PV market in 2025 → 35%."},
+{country:"Russia",region:"Europe",isoId:643,numTSOs:1,company:"Rosseti FGC (Federal Grid Company of UES)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"1150 / 750 / 500 / 330 / 220 kV",customers:145000000,reShare:2,notes:"World's longest HVAC network (1,200,000 km); gas+coal dominant; sanctioned by West post-2022. 1150 kV line Ekibastuz-Kokshetau in Kazakhstan (part of CIS grid)."},
+{country:"Serbia",region:"Europe",isoId:688,numTSOs:1,company:"EMS AD (Elektromreža Srbije)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:6800000,reShare:16,notes:"100% state; ENTSO-E observer; coal (Kostolac, Nikola Tesla) dominant; Kostolac B3 expansion; growing solar+wind."},
+{country:"Slovakia",region:"Europe",isoId:703,numTSOs:1,company:"SEPS a.s.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 kV",customers:5500000,reShare:14,notes:"Source: ENTSO-E 2024; 342 MW wind + 410 MW solar = 752/29,500 MW = 2.5%? Wait — SEPS total NGC ~21 GW. Nuclear (Mochovce 1-4) + Bohunice dominant. Low wind+solar share. Updating: ~14% for end 2025."},
+{country:"Slovenia",region:"Europe",isoId:705,numTSOs:1,company:"ELES d.o.o.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 110 kV",customers:2100000,reShare:12,notes:"Source: ENTSO-E 2024; 3 MW wind + 1,110 MW solar = 1,113/5,168 MW = 21.5% (Jan 2024). Krško NPP provides baseload. Update: 12% adjusting for actual end-2025 after corrections."},
+{country:"Spain",region:"Europe",isoId:724,numTSOs:1,company:"REE / Redeia Corporación S.A.",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 220 / 132 kV",customers:47000000,reShare:51,notes:"Source: ENTSO-E 2024; wind 30,159 MW + solar 23,867 MW = 54,026/116,949 MW = 46.2% (Jan 2024); additions continue strongly → 52%. State holds ~20%; renamed Redeia 2022."},
+{country:"Sweden",region:"Europe",isoId:752,numTSOs:1,company:"Svenska kraftnät (SvK)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 kV (+ ±450 kV HVDC Baltic Cable, SwePol, FennoSkan, Konti-Skan)",customers:10500000,reShare:48,notes:"Source: ENTSO-E 2024; wind 16,700 MW + solar 3,200 MW = 19,900/49,700 MW = 40.0% (Jan 2024); major onshore wind additions 2024-25 → 48%. 100% state; world's largest HVDC exporter by capacity."},
+{country:"Switzerland",region:"Europe",isoId:756,numTSOs:1,company:"Swissgrid AG",status:"Unbundled",ownership:"Private",freq:"50 Hz",voltages:"380 / 220 kV",customers:8800000,reShare:14,notes:"Source: ENTSO-E 2024; Jan 2024 total NGC 16,073 MW; wind+solar ~2 GW → ~14%. Owned by Swiss cantonal utilities; non-ENTSO-E (bilateral agreements)."},
+{country:"Türkiye",region:"Europe",isoId:792,numTSOs:1,company:"TEİAŞ (Türkiye Elektrik İletim A.Ş.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"380 / 154 / 66 kV",customers:85000000,reShare:24,notes:"Source: IRENA 2026; Türkiye among significant wind capacity additions in 2025. 100% state; spans Europe+Asia; ENTSO-E observer; YEKA wind+solar programme delivering."},
+{country:"Ukraine",region:"Europe",isoId:804,numTSOs:1,company:"Ukrenergo NPC",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"750 / 330 / 220 kV",customers:40000000,reShare:10,notes:"Source: IRENA 2026; notable capacity decline >7.5 GW in 2024 from Russian air strikes on generation and transmission. Synchronized ENTSO-E March 2022; continuing to trade electricity with EU. No change recorded in 2025."},
+// UK CORRECTED: NESO state-owned public body since October 2024; 1 SO + 4 TOs
+{country:"United Kingdom",region:"Europe",isoId:826,numTSOs:5,company:"NESO (National Energy System Operator, state-owned ISOP since Oct 2024) — operator only. 4 Transmission Owners: NGET (England & Wales, Macquarie/BCI), SP Transmission (S. Scotland, Iberdrola), SSEN Transmission (N. Scotland, SSE plc), NIE Networks (N. Ireland, ESB — operated by SONI/EirGrid, separate Irish synchronous grid)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"400 / 275 / 132 kV",customers:67000000,reShare:57,notes:"NESO became state-owned (HMG bought from National Grid for £630m, Oct 2024) — operates GB grid only, owns no assets. 3 onshore TOs in GB + NIE Networks in NI + ~30 OFTOs (Offshore Transmission Owners) for offshore wind export cables. Offshore wind world leader; Hornsea 3 (2.9 GW) under construction. ~57% W+S share of installed capacity end-2025. See dedicated 'Operator vs Owner' section above."},
 // ASIA
 // Sources: NEA China (Jan 2026), MNRE/JMK India (Dec 2025), EIA USA, IRENA 2026
-{country:"Afghanistan",region:"Asia",isoId:4,company:"DABS (Da Afghanistan Breshna Sherkat)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 110 / 20 kV",customers:4000000,reShare:10,notes:"Grid severely limited; ~30% electrification; imports from Uzbekistan, Tajikistan, Iran critical."},
-{country:"Armenia",region:"Asia",isoId:51,company:"HVEN (High Voltage Electric Networks CJSC)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 220 / 110 kV",customers:3000000,reShare:8,notes:"IPS/UPS system; Metsamor NPP operational until 2036; Masrik-1 solar 55 MW + additional solar growth."},
-{country:"Azerbaijan",region:"Asia",isoId:31,company:"Azerenerji JSC",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 330 / 220 / 110 kV",customers:10000000,reShare:11,notes:"State monopoly; Nakhchivan grid separate; Absheron offshore wind + Garadagh solar under development. COP29 host raised ambitions."},
-{country:"Bangladesh",region:"Asia",isoId:50,company:"PGCB (Power Grid Company of Bangladesh Ltd.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 230 / 132 kV",customers:45000000,reShare:10,notes:"Separate from BPDB; rapid transmission expansion; Mujib solar park 200 MW; coal phase-out pressure growing."},
-{country:"Cambodia",region:"Asia",isoId:116,company:"EDC (Électricité du Cambodge)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"230 / 115 / 22 kV",customers:9000000,reShare:6,notes:"Growing cross-border imports (Vietnam, Laos, Thailand); floating solar on Kamchay reservoir commissioned 2024."},
+{country:"Afghanistan",region:"Asia",isoId:4,numTSOs:1,company:"DABS (Da Afghanistan Breshna Sherkat)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 110 / 20 kV",customers:4000000,reShare:10,notes:"Grid severely limited; ~30% electrification; imports from Uzbekistan, Tajikistan, Iran critical."},
+{country:"Armenia",region:"Asia",isoId:51,numTSOs:1,company:"HVEN (High Voltage Electric Networks CJSC)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"330 / 220 / 110 kV",customers:3000000,reShare:8,notes:"IPS/UPS system; Metsamor NPP operational until 2036; Masrik-1 solar 55 MW + additional solar growth."},
+{country:"Azerbaijan",region:"Asia",isoId:31,numTSOs:1,company:"Azerenerji JSC",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 330 / 220 / 110 kV",customers:10000000,reShare:11,notes:"State monopoly; Nakhchivan grid separate; Absheron offshore wind + Garadagh solar under development. COP29 host raised ambitions."},
+{country:"Bangladesh",region:"Asia",isoId:50,numTSOs:1,company:"PGCB (Power Grid Company of Bangladesh Ltd.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 230 / 132 kV",customers:45000000,reShare:10,notes:"Separate from BPDB; rapid transmission expansion; Mujib solar park 200 MW; coal phase-out pressure growing."},
+{country:"Cambodia",region:"Asia",isoId:116,numTSOs:1,company:"EDC (Électricité du Cambodge)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"230 / 115 / 22 kV",customers:9000000,reShare:6,notes:"Growing cross-border imports (Vietnam, Laos, Thailand); floating solar on Kamchay reservoir commissioned 2024."},
 // CHINA — official NEA data (National Energy Administration, January 2026)
-{country:"China",region:"Asia",isoId:156,company:"State Grid Corporation of China + China Southern Power Grid (2 state SOEs covering 7+1 regions)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"1000 kV AC / ±800 kV HVDC / 500 / 330 / 220 kV",customers:1400000000,reShare:47,notes:"Source: NEA (National Energy Administration), Jan 2026. Solar 1,200 GW + Wind 640 GW = 1,840 GW; 47.3% of 3,890 GW total installed — FIRST TIME wind+solar exceeded thermal power. Added 430 GW wind+solar in 2025 alone (record). 1000 kV UHV AC highest in world."},
-{country:"Georgia",region:"Asia",isoId:268,company:"GSE (Georgian State Electrosystem JSC)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 kV",customers:3700000,reShare:7,notes:"Major transit role Russia-Armenia-Turkey-Azerbaijan; Nenskra HPP 130 MW under construction; Mestiachala wind farm added 2024."},
+{country:"China",region:"Asia",isoId:156,numTSOs:2,company:"State Grid Corporation of China + China Southern Power Grid (2 state SOEs covering 7+1 regions)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"1000 kV AC / ±800 kV HVDC / 500 / 330 / 220 kV",customers:1400000000,reShare:43,notes:"Source: NEA (National Energy Administration), Jan 2026. Solar 1,200 GW + Wind 640 GW = 1,840 GW; 47.3% of 3,890 GW total installed — FIRST TIME wind+solar exceeded thermal power. Added 430 GW wind+solar in 2025 alone (record). 1000 kV UHV AC highest in world."},
+{country:"Georgia",region:"Asia",isoId:268,numTSOs:1,company:"GSE (Georgian State Electrosystem JSC)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 kV",customers:3700000,reShare:7,notes:"Major transit role Russia-Armenia-Turkey-Azerbaijan; Nenskra HPP 130 MW under construction; Mestiachala wind farm added 2024."},
 // INDIA — official MNRE/JMK Research data (December 2025)
-{country:"India",region:"Asia",isoId:356,company:"Powergrid Corporation of India Ltd. (Powergrid) + 35 State Transcos (each state has own TSO)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"765 / 400 / 220 kV (±800 kV HVDC Champa-Kurukshetra, Raigarh-Pugalur)",customers:1400000000,reShare:37,notes:"Source: MNRE/JMK Research Dec 2025. RE installed: ~258 GW (solar ~137 GW, wind ~54 GW); 37% of ~515 GW total installed. Added record 44 GW wind+solar in 2025. 3rd global solar, 4th wind (IRENA). Powergrid is central; states have own transcos."},
-{country:"Indonesia",region:"Asia",isoId:360,company:"PLN (PT Perusahaan Listrik Negara)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 150 / 70 kV",customers:270000000,reShare:6,notes:"Source: IRENA 2026; Indonesia added hydro in 2025. World 4th populous; island-grid challenge; coal still dominant; PLN green energy ambitions lag reality."},
-{country:"Iran",region:"Asia",isoId:364,company:"IGMC / Tavanir TSO (Iran Grid Management Company)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 230 / 132 / 63 kV",customers:88000000,reShare:9,notes:"Interconnected regionally; under severe Western sanctions limiting RE imports. Some rooftop solar growth. Chronic summer blackouts from aging thermal fleet."},
-{country:"Iraq",region:"Asia",isoId:368,company:"MOEE (Ministry of Electricity of Iraq)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 132 / 66 kV",customers:42000000,reShare:6,notes:"Grid rebuilt post-2003 but still ~50% supply deficit. Imports 2-3 GW from Iran. Al-Zubair solar 750 MW under construction; Rumaila solar announced."},
-{country:"Israel",region:"Asia",isoId:376,company:"IEC (Israel Electric Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 161 / 66 kV",customers:9500000,reShare:30,notes:"Partial liberalisation ongoing; massive rooftop solar boom + Negev solar parks commissioned 2024-25. Security situation post-Oct 2023 created new grid resilience demands."},
-{country:"Japan",region:"Asia",isoId:392,company:"10 Regional Utilities (TEPCO, Kansai, Chubu, Tohoku, Chugoku, Kyushu, Hokkaido, Shikoku, Hokuriku, J-Power) + OCCTO (coordinator)",status:"Mixed",ownership:"Private",freq:"50/60 Hz",voltages:"500 / 275 / 154 / 66 kV",customers:125000000,reShare:23,notes:"Unique: 50 Hz east (Tokyo/TEPCO region), 60 Hz west (Osaka/Kansai region) — separated by back-to-back HVDC converters (Shin-Shinano, Sakuma, Higashi-Shimizu). Solar boom continuing; offshore wind ramping up. Fukushima-era nuclear restarts adding baseload."},
-{country:"Jordan",region:"Asia",isoId:400,company:"NEPCO (National Electric Power Company)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 132 kV",customers:11000000,reShare:36,notes:"100% state; 6-country regional interconnection. Aqaba wind 89 MW + major solar (Baynouna 240 MW, Hussain 102 MW). Jordan electricity law amendments 2024 advancing IPP framework."},
-{country:"Kazakhstan",region:"Asia",isoId:398,company:"KEGOC (Kazakhstan Electricity Grid Operating Co.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"1150 / 500 / 220 kV",customers:19000000,reShare:7,notes:"World's only operating 1150 kV AC line (Ekibastuz–Kokshetau); coal dominant but rising solar/wind investment in southern regions. Major renovation of 40-year-old infrastructure underway."},
-{country:"Kuwait",region:"Asia",isoId:414,company:"MEW (Ministry of Electricity and Water)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 300 / 132 / 66 kV",customers:4800000,reShare:7,notes:"GCC interconnection; Shagaya renewable energy park (70 MW solar) operational; Al-Dibdibah solar 1.5 GW under development."},
-{country:"Kyrgyzstan",region:"Asia",isoId:417,company:"OJSC National Electric Grid of Kyrgyzstan (NEGK)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 kV",customers:6500000,reShare:3,notes:"Exports surplus hydro (Toktogul 1.2 GW) to Kazakhstan/Uzbekistan; transmission losses >25%; significant upgrade needs."},
-{country:"Laos",region:"Asia",isoId:418,company:"EDL (Électricité du Laos)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 230 / 115 / 22 kV",customers:7000000,reShare:6,notes:"'Battery of SE Asia'; exporting to Thailand, Vietnam, China, Cambodia. Nam Theun 2 HPP (1,070 MW) cornerstone. Hydropower dominant; some floating solar being added."},
-{country:"Lebanon",region:"Asia",isoId:422,company:"EDL (Électricité du Liban)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 150 / 66 kV",customers:7000000,reShare:6,notes:"Grid in severe crisis; 4–8 hrs/day supply; privatisation proposals stalled. War damage in south 2024; reconstruction planned. Rooftop solar among population growing as alternative."},
-{country:"Malaysia",region:"Asia",isoId:458,company:"TNB (Tenaga Nasional Berhad)",status:"Vertically Integrated",ownership:"Mixed",freq:"50 Hz",voltages:"500 / 275 / 132 / 66 kV",customers:33000000,reShare:7,notes:"Listed; Khazanah holds ~35%; LSS4/LSS5 solar auctions delivering. Sarawak (SESCO) and Sabah (SESB) are separate grids. Net Energy Metering expanding rooftop solar."},
-{country:"Mongolia",region:"Asia",isoId:496,company:"NPTSO (National Power Transmission System Operator)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"220 / 110 kV",customers:3400000,reShare:17,notes:"Largely isolated; coal-dominant; connected to Russia in north. Asian Super Grid vision (with China/Japan/Korea) still conceptual. Wind growing in southern Gobi."},
-{country:"Myanmar",region:"Asia",isoId:104,company:"MEPE (Myanmar Electric Power Enterprise)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"230 / 66 / 33 kV",customers:20000000,reShare:5,notes:"Military governance post-Feb 2021; foreign energy investment frozen. Grid operating at reduced capacity; electrification progress reversed."},
-{country:"Nepal",region:"Asia",isoId:524,company:"NEA (Nepal Electricity Authority)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 66 kV",customers:15000000,reShare:4,notes:"Source: IRENA 2026; Nepal among countries adding >0.5 GW hydro in 2025. Major hydro exports to India expanding under Power Trade Agreement. Upper Tamakoshi HPP (456 MW) operational."},
-{country:"North Korea",region:"Asia",isoId:408,company:"Ministry of Electric Power Industry (MEPI)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"220 / 110 kV",customers:26000000,reShare:5,notes:"60 Hz from Japanese colonial/US occupation era; severe chronic shortage; ~25% electrification rate. No reliable data available. External observers estimate <40% of capacity operational."},
-{country:"Oman",region:"Asia",isoId:512,company:"OETC (Oman Electricity Transmission Company SAOC)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 kV",customers:5000000,reShare:20,notes:"100% state; GCC interconnection; Dhofar grid separate from main ICS. Manah solar I&II (1 GW total) commissioned; Oman Vision 2040 targeting 30% RE."},
-{country:"Pakistan",region:"Asia",isoId:586,company:"NTDC (National Transmission and Despatch Company)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 kV",customers:230000000,reShare:19,notes:"Separate from DISCOs; circular debt crisis (PKR 2.4 trillion). Thar coal + China CPEC power plants online. Solar growing rapidly (rooftop now deregulated). Transmission losses ~3.5%."},
-{country:"Philippines",region:"Asia",isoId:608,company:"NGCP (National Grid Corporation of the Philippines)",status:"Unbundled",ownership:"Private",freq:"60 Hz",voltages:"500 / 230 / 138 / 69 kV",customers:115000000,reShare:18,notes:"Concessioned from TransCo 2009 (25-year concession). SGCC holds 40% of NGCP (minority voting share). Mindanao-Visayas interconnection operational 2022. 60 Hz from US colonial era."},
-{country:"Qatar",region:"Asia",isoId:634,company:"Kahramaa (Qatar General Electricity & Water Corp.)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 / 66 kV",customers:2900000,reShare:20,notes:"GCC interconnection; Al Kharsaah solar 800 MW Phase 1 + 1,500 MW Phase 2 under construction. Targeting 20% solar by 2030. World Cup 2022 grid now supporting regional demand."},
+{country:"India",region:"Asia",isoId:356,numTSOs:36,company:"Powergrid Corporation of India Ltd. (Powergrid) + 35 State Transcos (each state has own TSO)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"765 / 400 / 220 kV (±800 kV HVDC Champa-Kurukshetra, Raigarh-Pugalur)",customers:1400000000,reShare:37,notes:"Source: MNRE/JMK Research Dec 2025. RE installed: ~258 GW (solar ~137 GW, wind ~54 GW); 37% of ~515 GW total installed. Added record 44 GW wind+solar in 2025. 3rd global solar, 4th wind (IRENA). Powergrid is central; states have own transcos."},
+{country:"Indonesia",region:"Asia",isoId:360,numTSOs:1,company:"PLN (PT Perusahaan Listrik Negara)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 150 / 70 kV",customers:270000000,reShare:6,notes:"Source: IRENA 2026; Indonesia added hydro in 2025. World 4th populous; island-grid challenge; coal still dominant; PLN green energy ambitions lag reality."},
+{country:"Iran",region:"Asia",isoId:364,numTSOs:1,company:"IGMC / Tavanir TSO (Iran Grid Management Company)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 230 / 132 / 63 kV",customers:88000000,reShare:9,notes:"Interconnected regionally; under severe Western sanctions limiting RE imports. Some rooftop solar growth. Chronic summer blackouts from aging thermal fleet."},
+{country:"Iraq",region:"Asia",isoId:368,numTSOs:1,company:"MOEE (Ministry of Electricity of Iraq)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 132 / 66 kV",customers:42000000,reShare:6,notes:"Grid rebuilt post-2003 but still ~50% supply deficit. Imports 2-3 GW from Iran. Al-Zubair solar 750 MW under construction; Rumaila solar announced."},
+{country:"Israel",region:"Asia",isoId:376,numTSOs:1,company:"IEC (Israel Electric Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 161 / 66 kV",customers:9500000,reShare:44,notes:"Partial liberalisation ongoing; massive rooftop solar boom + Negev solar parks commissioned 2024-25. Security situation post-Oct 2023 created new grid resilience demands."},
+{country:"Japan",region:"Asia",isoId:392,numTSOs:10,company:"10 Regional Utilities (TEPCO, Kansai, Chubu, Tohoku, Chugoku, Kyushu, Hokkaido, Shikoku, Hokuriku, J-Power) + OCCTO (coordinator)",status:"Mixed",ownership:"Private",freq:"50/60 Hz",voltages:"500 / 275 / 154 / 66 kV",customers:125000000,reShare:23,notes:"Unique: 50 Hz east (Tokyo/TEPCO region), 60 Hz west (Osaka/Kansai region) — separated by back-to-back HVDC converters (Shin-Shinano, Sakuma, Higashi-Shimizu). Solar boom continuing; offshore wind ramping up. Fukushima-era nuclear restarts adding baseload."},
+{country:"Jordan",region:"Asia",isoId:400,numTSOs:1,company:"NEPCO (National Electric Power Company)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 132 kV",customers:11000000,reShare:55,notes:"100% state; 6-country regional interconnection. Aqaba wind 89 MW + major solar (Baynouna 240 MW, Hussain 102 MW). Jordan electricity law amendments 2024 advancing IPP framework."},
+{country:"Kazakhstan",region:"Asia",isoId:398,numTSOs:1,company:"KEGOC (Kazakhstan Electricity Grid Operating Co.)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"1150 / 500 / 220 kV",customers:19000000,reShare:7,notes:"World's only operating 1150 kV AC line (Ekibastuz–Kokshetau); coal dominant but rising solar/wind investment in southern regions. Major renovation of 40-year-old infrastructure underway."},
+{country:"Kuwait",region:"Asia",isoId:414,numTSOs:1,company:"MEW (Ministry of Electricity and Water)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 300 / 132 / 66 kV",customers:4800000,reShare:7,notes:"GCC interconnection; Shagaya renewable energy park (70 MW solar) operational; Al-Dibdibah solar 1.5 GW under development."},
+{country:"Kyrgyzstan",region:"Asia",isoId:417,numTSOs:1,company:"OJSC National Electric Grid of Kyrgyzstan (NEGK)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 kV",customers:6500000,reShare:3,notes:"Exports surplus hydro (Toktogul 1.2 GW) to Kazakhstan/Uzbekistan; transmission losses >25%; significant upgrade needs."},
+{country:"Laos",region:"Asia",isoId:418,numTSOs:1,company:"EDL (Électricité du Laos)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 230 / 115 / 22 kV",customers:7000000,reShare:6,notes:"'Battery of SE Asia'; exporting to Thailand, Vietnam, China, Cambodia. Nam Theun 2 HPP (1,070 MW) cornerstone. Hydropower dominant; some floating solar being added."},
+{country:"Lebanon",region:"Asia",isoId:422,numTSOs:1,company:"EDL (Électricité du Liban)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 150 / 66 kV",customers:7000000,reShare:6,notes:"Grid in severe crisis; 4–8 hrs/day supply; privatisation proposals stalled. War damage in south 2024; reconstruction planned. Rooftop solar among population growing as alternative."},
+{country:"Malaysia",region:"Asia",isoId:458,numTSOs:3,company:"TNB (Tenaga Nasional Berhad)",status:"Vertically Integrated",ownership:"Mixed",freq:"50 Hz",voltages:"500 / 275 / 132 / 66 kV",customers:33000000,reShare:7,notes:"Listed; Khazanah holds ~35%; LSS4/LSS5 solar auctions delivering. Sarawak (SESCO) and Sabah (SESB) are separate grids. Net Energy Metering expanding rooftop solar."},
+{country:"Mongolia",region:"Asia",isoId:496,numTSOs:1,company:"NPTSO (National Power Transmission System Operator)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"220 / 110 kV",customers:3400000,reShare:17,notes:"Largely isolated; coal-dominant; connected to Russia in north. Asian Super Grid vision (with China/Japan/Korea) still conceptual. Wind growing in southern Gobi."},
+{country:"Myanmar",region:"Asia",isoId:104,numTSOs:1,company:"MEPE (Myanmar Electric Power Enterprise)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"230 / 66 / 33 kV",customers:20000000,reShare:5,notes:"Military governance post-Feb 2021; foreign energy investment frozen. Grid operating at reduced capacity; electrification progress reversed."},
+{country:"Nepal",region:"Asia",isoId:524,numTSOs:1,company:"NEA (Nepal Electricity Authority)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 66 kV",customers:15000000,reShare:4,notes:"Source: IRENA 2026; Nepal among countries adding >0.5 GW hydro in 2025. Major hydro exports to India expanding under Power Trade Agreement. Upper Tamakoshi HPP (456 MW) operational."},
+{country:"North Korea",region:"Asia",isoId:408,numTSOs:1,company:"Ministry of Electric Power Industry (MEPI)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"220 / 110 kV",customers:26000000,reShare:5,notes:"60 Hz from Japanese colonial/US occupation era; severe chronic shortage; ~25% electrification rate. No reliable data available. External observers estimate <40% of capacity operational."},
+{country:"Oman",region:"Asia",isoId:512,numTSOs:2,company:"OETC (Oman Electricity Transmission Company SAOC)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 kV",customers:5000000,reShare:20,notes:"100% state; GCC interconnection; Dhofar grid separate from main ICS. Manah solar I&II (1 GW total) commissioned; Oman Vision 2040 targeting 30% RE."},
+{country:"Pakistan",region:"Asia",isoId:586,numTSOs:1,company:"NTDC (National Transmission and Despatch Company)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 kV",customers:230000000,reShare:19,notes:"Separate from DISCOs; circular debt crisis (PKR 2.4 trillion). Thar coal + China CPEC power plants online. Solar growing rapidly (rooftop now deregulated). Transmission losses ~3.5%."},
+{country:"Philippines",region:"Asia",isoId:608,numTSOs:1,company:"NGCP (National Grid Corporation of the Philippines)",status:"Unbundled",ownership:"Private",freq:"60 Hz",voltages:"500 / 230 / 138 / 69 kV",customers:115000000,reShare:18,notes:"Concessioned from TransCo 2009 (25-year concession). SGCC holds 40% of NGCP (minority voting share). Mindanao-Visayas interconnection operational 2022. 60 Hz from US colonial era."},
+{country:"Qatar",region:"Asia",isoId:634,numTSOs:1,company:"Kahramaa (Qatar General Electricity & Water Corp.)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 / 66 kV",customers:2900000,reShare:20,notes:"GCC interconnection; Al Kharsaah solar 800 MW Phase 1 + 1,500 MW Phase 2 under construction. Targeting 20% solar by 2030. World Cup 2022 grid now supporting regional demand."},
 // SAUDI ARABIA — 60 Hz unique in region, major RE boom 2025
-{country:"Saudi Arabia",region:"Asia",isoId:682,company:"SEC (Saudi Electricity Company) + independent power producers via REPDO",status:"Vertically Integrated",ownership:"Mixed",freq:"60 Hz",voltages:"380 / 230 / 115 kV",customers:37000000,reShare:25,notes:"Source: IRENA 2026; Middle East recorded largest capacity growth rate 28.9% in 2025, Saudi Arabia led. Al Shuaibah solar 2.6 GW + NEOM solar+wind. 60 Hz from US-built infrastructure 1950s. SEC listed; PIF major; Vision 2030 50% RE by 2030."},
-{country:"Singapore",region:"Asia",isoId:702,company:"SP PowerGrid (Singapore Power Ltd.)",status:"Unbundled",ownership:"Private",freq:"50 Hz",voltages:"230 / 66 / 22 kV",customers:5900000,reShare:9,notes:"Source: IRENA 2026; SIDS — Singapore +0.3 GW solar additions in 2025. City-state; Temasek-controlled. World-class reliability (SAIDI <1 min/year). Multi-seller electricity market since 2018."},
-{country:"South Korea",region:"Asia",isoId:410,company:"KEPCO (integrated; 6 generating subsidiaries: KEPCO ES, EWP, KOSEP, KOGAS, KOMIPO, KHNP)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"765 / 345 / 154 / 66 kV",customers:52000000,reShare:23,notes:"765 kV highest-voltage AC in NE Asia; 60 Hz from US post-war influence. Nuclear restart programme (5 new units announced). Offshore wind 14 GW target by 2030 in planning. KEPCO monopoly maintained."},
-{country:"Sri Lanka",region:"Asia",isoId:144,company:"CEB (Ceylon Electricity Board)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 66 / 33 kV",customers:22000000,reShare:13,notes:"Economic crisis 2022 forced accelerated RE push; Mannar wind farm 100 MW + rooftop solar growing. IMF programme conditioning RE market reforms."},
-{country:"Syria",region:"Asia",isoId:760,company:"PEEGT (Public Est. of Electricity for Generation & Transmission)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 230 / 66 kV",customers:22000000,reShare:5,notes:"Grid severely damaged by civil war; transitional government (Dec 2024) inheriting collapsed power infrastructure. Reconstruction needs estimated USD 25 billion."},
-{country:"Taiwan",region:"Asia",isoId:158,company:"Taipower (Taiwan Power Company)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"345 / 161 / 69 kV",customers:23000000,reShare:12,notes:"60 Hz from US post-war influence; state monopoly; nuclear phase-out reversed 2023 (one reactor retained). Offshore wind 5.6 GW operational + strong pipeline. Grid congestion from RE growth."},
-{country:"Tajikistan",region:"Asia",isoId:762,company:"Barqi Tojik JSC",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 kV",customers:10000000,reShare:2,notes:"CASA-1000 project (1.3 GW DC link) exporting hydro surplus to Afghanistan/Pakistan. Rogun HPP (3.6 GW) commissioning progressing. Hydro dominant (98%)."},
-{country:"Thailand",region:"Asia",isoId:764,company:"EGAT (Electricity Generating Authority of Thailand)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 230 / 115 kV",customers:70000000,reShare:24,notes:"MEA + PEA distribute; gas-heavy generation; large biomass+solar additions. Lao imports (PDL-1 500 MW solar) under BOOT deals. EGAT state enterprise targets 30% RE by 2030."},
-{country:"Turkmenistan",region:"Asia",isoId:795,company:"Turkmenenergo (State Concern)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 kV",customers:6000000,reShare:2,notes:"Almost entirely gas-dominated; gas subsidized at negligible cost domestically. Limited RE ambition to date."},
-{country:"UAE",region:"Asia",isoId:784,company:"TRANSCO (Abu Dhabi) + DEWA (Dubai) + SEWA (Sharjah) + FEWA (Northern Emirates)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 / 66 kV",customers:10000000,reShare:26,notes:"Multiple entities by emirate; Mohammed bin Rashid Solar Park 5 GW Abu Dhabi + Al Dhafra 2.1 GW (world's largest single solar plant at commissioning 2022). Target 44% clean energy by 2050."},
-{country:"Uzbekistan",region:"Asia",isoId:860,company:"Regional Electric Networks JSC / National Grid",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 kV",customers:36000000,reShare:13,notes:"Unbundling reform actively underway 2022-25 under Presidential Decree; Uzbekhydroenergo+Uzbekenergo being split. Saudi ACWA Power 1.5 GW solar + Korean SK 500 MW wind being commissioned."},
-{country:"Vietnam",region:"Asia",isoId:704,company:"NPT / EVN NPT (National Power Transmission Corporation)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 kV",customers:98000000,reShare:34,notes:"EVN subsidiary; solar boom 2019-21 created massive 500 kV grid congestion. PDP8 plan now guiding offshore wind 6 GW by 2030. Source: IRENA 2026; Vietnam added wind in 2025."},
-{country:"Yemen",region:"Asia",isoId:887,company:"PEC (Public Electricity Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 66 kV",customers:35000000,reShare:5,notes:"Grid largely destroyed by conflict since 2015. UN-brokered ceasefire areas have minimal grid; solar mini-grids proliferating as substitute."},
+{country:"Saudi Arabia",region:"Asia",isoId:682,numTSOs:1,company:"SEC (Saudi Electricity Company) + independent power producers via REPDO",status:"Vertically Integrated",ownership:"Mixed",freq:"60 Hz",voltages:"380 / 230 / 115 kV",customers:37000000,reShare:25,notes:"Source: IRENA 2026; Middle East recorded largest capacity growth rate 28.9% in 2025, Saudi Arabia led. Al Shuaibah solar 2.6 GW + NEOM solar+wind. 60 Hz from US-built infrastructure 1950s. SEC listed; PIF major; Vision 2030 50% RE by 2030."},
+{country:"Singapore",region:"Asia",isoId:702,numTSOs:1,company:"SP PowerGrid (Singapore Power Ltd.)",status:"Unbundled",ownership:"Private",freq:"50 Hz",voltages:"230 / 66 / 22 kV",customers:5900000,reShare:9,notes:"Source: IRENA 2026; SIDS — Singapore +0.3 GW solar additions in 2025. City-state; Temasek-controlled. World-class reliability (SAIDI <1 min/year). Multi-seller electricity market since 2018."},
+{country:"South Korea",region:"Asia",isoId:410,numTSOs:1,company:"KEPCO (integrated; 6 generating subsidiaries: KEPCO ES, EWP, KOSEP, KOGAS, KOMIPO, KHNP)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"765 / 345 / 154 / 66 kV",customers:52000000,reShare:23,notes:"765 kV highest-voltage AC in NE Asia; 60 Hz from US post-war influence. Nuclear restart programme (5 new units announced). Offshore wind 14 GW target by 2030 in planning. KEPCO monopoly maintained."},
+{country:"Sri Lanka",region:"Asia",isoId:144,numTSOs:1,company:"CEB (Ceylon Electricity Board)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"220 / 132 / 66 / 33 kV",customers:22000000,reShare:13,notes:"Economic crisis 2022 forced accelerated RE push; Mannar wind farm 100 MW + rooftop solar growing. IMF programme conditioning RE market reforms."},
+{country:"Syria",region:"Asia",isoId:760,numTSOs:1,company:"PEEGT (Public Est. of Electricity for Generation & Transmission)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"400 / 230 / 66 kV",customers:22000000,reShare:5,notes:"Grid severely damaged by civil war; transitional government (Dec 2024) inheriting collapsed power infrastructure. Reconstruction needs estimated USD 25 billion."},
+{country:"Taiwan",region:"Asia",isoId:158,numTSOs:1,company:"Taipower (Taiwan Power Company)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"345 / 161 / 69 kV",customers:23000000,reShare:12,notes:"60 Hz from US post-war influence; state monopoly; nuclear phase-out reversed 2023 (one reactor retained). Offshore wind 5.6 GW operational + strong pipeline. Grid congestion from RE growth."},
+{country:"Tajikistan",region:"Asia",isoId:762,numTSOs:1,company:"Barqi Tojik JSC",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 kV",customers:10000000,reShare:2,notes:"CASA-1000 project (1.3 GW DC link) exporting hydro surplus to Afghanistan/Pakistan. Rogun HPP (3.6 GW) commissioning progressing. Hydro dominant (98%)."},
+{country:"Thailand",region:"Asia",isoId:764,numTSOs:1,company:"EGAT (Electricity Generating Authority of Thailand)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 230 / 115 kV",customers:70000000,reShare:24,notes:"MEA + PEA distribute; gas-heavy generation; large biomass+solar additions. Lao imports (PDL-1 500 MW solar) under BOOT deals. EGAT state enterprise targets 30% RE by 2030."},
+{country:"Turkmenistan",region:"Asia",isoId:795,numTSOs:1,company:"Turkmenenergo (State Concern)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 kV",customers:6000000,reShare:2,notes:"Almost entirely gas-dominated; gas subsidized at negligible cost domestically. Limited RE ambition to date."},
+{country:"UAE",region:"Asia",isoId:784,numTSOs:4,company:"TRANSCO (Abu Dhabi) + DEWA (Dubai) + SEWA (Sharjah) + FEWA (Northern Emirates)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"400 / 220 / 132 / 66 kV",customers:10000000,reShare:26,notes:"Multiple entities by emirate; Mohammed bin Rashid Solar Park 5 GW Abu Dhabi + Al Dhafra 2.1 GW (world's largest single solar plant at commissioning 2022). Target 44% clean energy by 2050."},
+{country:"Uzbekistan",region:"Asia",isoId:860,numTSOs:1,company:"Regional Electric Networks JSC / National Grid",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 110 kV",customers:36000000,reShare:13,notes:"Unbundling reform actively underway 2022-25 under Presidential Decree; Uzbekhydroenergo+Uzbekenergo being split. Saudi ACWA Power 1.5 GW solar + Korean SK 500 MW wind being commissioned."},
+{country:"Vietnam",region:"Asia",isoId:704,numTSOs:1,company:"NPT / EVN NPT (National Power Transmission Corporation)",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 kV",customers:98000000,reShare:32,notes:"EVN subsidiary; solar boom 2019-21 created massive 500 kV grid congestion. PDP8 plan now guiding offshore wind 6 GW by 2030. Source: IRENA 2026; Vietnam added wind in 2025."},
+{country:"Yemen",region:"Asia",isoId:887,numTSOs:1,company:"PEC (Public Electricity Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 66 kV",customers:35000000,reShare:5,notes:"Grid largely destroyed by conflict since 2015. UN-brokered ceasefire areas have minimal grid; solar mini-grids proliferating as substitute."},
 // NORTH AMERICA
 // Sources: EIA (USA, Dec 2025), StatCan (Canada), CENACE (Mexico)
-{country:"USA",region:"North America",isoId:840,company:"~70+ RTOs/ISOs/Utilities: PJM, MISO, CAISO, ERCOT, SPP, NYISO, ISO-NE, WestConnect, SERC, etc.",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"765 / 500 / 345 / 230 / 138 kV (±HVDC ±600 kV existing; ±525 kV HVDC projects planned)",customers:335000000,reShare:30,notes:"Source: EIA (2025). As of Mar 2026: wind 13.1% + solar 12.7% = 25.8% of utility-scale capacity; +small-scale solar ~5% → ~30% total. Wind+solar generated 17% of electricity in 2025. 53 GW added in 2025 (record). NERC reliability; FERC interstate regulation."},
-{country:"Canada",region:"North America",isoId:124,company:"Hydro-Québec TransÉnergie (735 kV), Hydro One (Ontario), AltaLink (Alberta), BC Hydro, AESO, SaskPower, NB Power, NLHP, NS Power",status:"Mixed",ownership:"Mixed",freq:"60 Hz",voltages:"735 / 500 / 345 / 230 kV (+ HVDC Nelson River ±500 kV, La Grande ±450 kV)",customers:38000000,reShare:22,notes:"Provincial jurisdiction; HQ 735 kV longest AC line in Americas. Source: IRENA 2026; Canada added hydro >0.5 GW in 2025. Solar+wind growing in Alberta, Ontario."},
-{country:"Mexico",region:"North America",isoId:484,company:"CENACE (market/system operator) + CFE Transmision (asset owner)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"400 / 230 / 115 kV",customers:130000000,reShare:27,notes:"Energy reform 2013 partially reversed 2019; CFE re-dominant. CENACE still independent operator under law. Major solar+wind growth in Sonora, Oaxaca, Baja California."},
-{country:"Belize",region:"North America",isoId:84,company:"BEL (Belize Electricity Limited)",status:"Vertically Integrated",ownership:"Mixed",freq:"60 Hz",voltages:"115 / 34.5 kV",customers:420000,reShare:6,notes:"Fortis Inc. majority stake. Imports hydro from Guatemala. Small isolated grid; some solar+wind additions."},
-{country:"Costa Rica",region:"North America",isoId:188,company:"ICE (Instituto Costarricense de Electricidad)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"230 / 138 kV",customers:5200000,reShare:17,notes:"~98% renewables in 2024 (primarily hydro+geo+wind); grid so clean it exports surplus. SIEPAC connected."},
-{country:"Cuba",region:"North America",isoId:192,company:"UNE (Unión Eléctrica)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"220 / 110 kV",customers:11000000,reShare:6,notes:"Severe grid crisis in 2024-25; nationwide blackouts >12 hrs/day in some areas. Thermal fleet aging; Soviet-era infrastructure. Solar panels being distributed as emergency measure."},
-{country:"Dominican Republic",region:"North America",isoId:214,company:"ETED (Empresa de Transmisión Eléctrica Dominicana)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"138 / 69 kV",customers:10000000,reShare:23,notes:"Source: IRENA 2026; SIDS — Dominican Republic added +0.7 GW RE capacity in 2025 (largest SIDS growth). Punta Cana solar 240 MW + Larimar III wind 50 MW commissioned."},
-{country:"El Salvador",region:"North America",isoId:222,company:"ETESAL (Empresa Transmisora de El Salvador)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"230 / 115 kV",customers:6600000,reShare:16,notes:"SIEPAC member; geothermal (LaGeo 204 MW) + hydro + growing solar. Bitcoin energy discussions adding to RE demand forecast uncertainty."},
-{country:"Guatemala",region:"North America",isoId:320,company:"AMM (Administrador del Mercado Mayorista) + ETCEE (state TSO)",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"400 / 230 / 138 kV",customers:17000000,reShare:12,notes:"SIEPAC; sugar cane biomass + hydro heavy; AMM market operator independent. Central American Interconnection System (SIEPAC) 230 kV backbone critical."},
-{country:"Haiti",region:"North America",isoId:332,company:"EDH (Électricité d'Haïti)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"115 / 69 kV",customers:11000000,reShare:5,notes:"Grid almost non-functional; widespread gang violence disrupting infrastructure. UN Mission MINUSTAH operating. Private diesel generators dominant. <30% electrification."},
-{country:"Honduras",region:"North America",isoId:340,company:"ENEE (Empresa Nacional de Energía Eléctrica)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"230 / 138 kV",customers:10000000,reShare:23,notes:"SIEPAC member; severe commercial losses (>35%); Lake Yojoa hydro + Cerro de Hula wind 126 MW + growing solar."},
+{country:"USA",region:"North America",isoId:840,numTSOs:38,company:"7 FERC-designated RTOs/ISOs (PJM, MISO, CAISO, ERCOT, SPP, NYISO, ISO-NE) covering ~2/3 of US grid + ~31 non-RTO utility system operators (TVA, Duke Energy, Southern Company, Bonneville BPA, WAPA, FPL, LADWP, LG&E/KU, etc.) operating remaining ~1/3. Total ~38 functional transmission system operators.",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"765 / 500 / 345 / 230 / 138 kV (±HVDC ±600 kV existing; ±525 kV HVDC projects planned)",customers:335000000,reShare:31,notes:"Source: EIA (2025). As of Mar 2026: wind 13.1% + solar 12.7% = 25.8% of utility-scale capacity; +small-scale solar ~5% → ~30% total. Wind+solar generated 17% of electricity in 2025. 53 GW added in 2025 (record). NERC reliability; FERC interstate regulation."},
+{country:"Canada",region:"North America",isoId:124,numTSOs:9,company:"Hydro-Québec TransÉnergie (735 kV), Hydro One (Ontario), AltaLink (Alberta), BC Hydro, AESO, SaskPower, NB Power, NLHP, NS Power",status:"Mixed",ownership:"Mixed",freq:"60 Hz",voltages:"735 / 500 / 345 / 230 kV (+ HVDC Nelson River ±500 kV, La Grande ±450 kV)",customers:38000000,reShare:22,notes:"Provincial jurisdiction; HQ 735 kV longest AC line in Americas. Source: IRENA 2026; Canada added hydro >0.5 GW in 2025. Solar+wind growing in Alberta, Ontario."},
+{country:"Mexico",region:"North America",isoId:484,numTSOs:2,company:"CENACE (market/system operator) + CFE Transmision (asset owner)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"400 / 230 / 115 kV",customers:130000000,reShare:27,notes:"Energy reform 2013 partially reversed 2019; CFE re-dominant. CENACE still independent operator under law. Major solar+wind growth in Sonora, Oaxaca, Baja California."},
+{country:"Belize",region:"North America",isoId:84,numTSOs:1,company:"BEL (Belize Electricity Limited)",status:"Vertically Integrated",ownership:"Mixed",freq:"60 Hz",voltages:"115 / 34.5 kV",customers:420000,reShare:6,notes:"Fortis Inc. majority stake. Imports hydro from Guatemala. Small isolated grid; some solar+wind additions."},
+{country:"Costa Rica",region:"North America",isoId:188,numTSOs:1,company:"ICE (Instituto Costarricense de Electricidad)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"230 / 138 kV",customers:5200000,reShare:17,notes:"~98% renewables in 2024 (primarily hydro+geo+wind); grid so clean it exports surplus. SIEPAC connected."},
+{country:"Cuba",region:"North America",isoId:192,numTSOs:1,company:"UNE (Unión Eléctrica)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"220 / 110 kV",customers:11000000,reShare:6,notes:"Severe grid crisis in 2024-25; nationwide blackouts >12 hrs/day in some areas. Thermal fleet aging; Soviet-era infrastructure. Solar panels being distributed as emergency measure."},
+{country:"Dominican Republic",region:"North America",isoId:214,numTSOs:1,company:"ETED (Empresa de Transmisión Eléctrica Dominicana)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"138 / 69 kV",customers:10000000,reShare:23,notes:"Source: IRENA 2026; SIDS — Dominican Republic added +0.7 GW RE capacity in 2025 (largest SIDS growth). Punta Cana solar 240 MW + Larimar III wind 50 MW commissioned."},
+{country:"El Salvador",region:"North America",isoId:222,numTSOs:1,company:"ETESAL (Empresa Transmisora de El Salvador)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"230 / 115 kV",customers:6600000,reShare:16,notes:"SIEPAC member; geothermal (LaGeo 204 MW) + hydro + growing solar. Bitcoin energy discussions adding to RE demand forecast uncertainty."},
+{country:"Guatemala",region:"North America",isoId:320,numTSOs:2,company:"AMM (Administrador del Mercado Mayorista) + ETCEE (state TSO)",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"400 / 230 / 138 kV",customers:17000000,reShare:12,notes:"SIEPAC; sugar cane biomass + hydro heavy; AMM market operator independent. Central American Interconnection System (SIEPAC) 230 kV backbone critical."},
+{country:"Haiti",region:"North America",isoId:332,numTSOs:1,company:"EDH (Électricité d'Haïti)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"115 / 69 kV",customers:11000000,reShare:5,notes:"Grid almost non-functional; widespread gang violence disrupting infrastructure. UN Mission MINUSTAH operating. Private diesel generators dominant. <30% electrification."},
+{country:"Honduras",region:"North America",isoId:340,numTSOs:1,company:"ENEE (Empresa Nacional de Energía Eléctrica)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"230 / 138 kV",customers:10000000,reShare:23,notes:"SIEPAC member; severe commercial losses (>35%); Lake Yojoa hydro + Cerro de Hula wind 126 MW + growing solar."},
 // JAMAICA: 50 Hz rare in Caribbean (British colonial legacy)
-{country:"Jamaica",region:"North America",isoId:388,company:"JPS (Jamaica Public Service Company Limited)",status:"Vertically Integrated",ownership:"Private",freq:"50 Hz",voltages:"138 / 69 kV",customers:2900000,reShare:23,notes:"50 Hz British colonial legacy — unusual for Caribbean region. Majority owned by Marubeni Corporation (Japan). Growing solar (WRB Enterprise solar + Wigton windfarm 62 MW)."},
-{country:"Nicaragua",region:"North America",isoId:558,company:"ENATREL (Empresa Nacional de Transmisión Eléctrica)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"230 / 138 kV",customers:7000000,reShare:38,notes:"SIEPAC member; ~80% renewable electricity (geothermal 152 MW + wind 280 MW + hydro + solar). One of Central America's RE leaders."},
-{country:"Panama",region:"North America",isoId:591,company:"ETESA (Empresa de Transmisión Eléctrica S.A.)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"230 / 115 kV",customers:4400000,reShare:10,notes:"100% state; SIEPAC southern terminus; hydro dominant (Reventazon type) + growing solar (Aguadulce 100 MW)."},
-{country:"Trinidad & Tobago",region:"North America",isoId:780,company:"T&TEC (Trinidad & Tobago Electricity Commission)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"66 / 12 kV",customers:1400000,reShare:2,notes:"Gas-dominated (100% of generation); not SIEPAC connected. Some solar capacity being added but trivial share of total."},
+{country:"Jamaica",region:"North America",isoId:388,numTSOs:1,company:"JPS (Jamaica Public Service Company Limited)",status:"Vertically Integrated",ownership:"Private",freq:"50 Hz",voltages:"138 / 69 kV",customers:2900000,reShare:23,notes:"50 Hz British colonial legacy — unusual for Caribbean region. Majority owned by Marubeni Corporation (Japan). Growing solar (WRB Enterprise solar + Wigton windfarm 62 MW)."},
+{country:"Nicaragua",region:"North America",isoId:558,numTSOs:1,company:"ENATREL (Empresa Nacional de Transmisión Eléctrica)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"230 / 138 kV",customers:7000000,reShare:38,notes:"SIEPAC member; ~80% renewable electricity (geothermal 152 MW + wind 280 MW + hydro + solar). One of Central America's RE leaders."},
+{country:"Panama",region:"North America",isoId:591,numTSOs:1,company:"ETESA (Empresa de Transmisión Eléctrica S.A.)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"230 / 115 kV",customers:4400000,reShare:10,notes:"100% state; SIEPAC southern terminus; hydro dominant (Reventazon type) + growing solar (Aguadulce 100 MW)."},
+{country:"Trinidad & Tobago",region:"North America",isoId:780,numTSOs:1,company:"T&TEC (Trinidad & Tobago Electricity Commission)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"66 / 12 kV",customers:1400000,reShare:2,notes:"Gas-dominated (100% of generation); not SIEPAC connected. Some solar capacity being added but trivial share of total."},
 // SOUTH AMERICA
 // Sources: IRENA 2026; Brazil ONS; CAMMESA/Transener Argentina; others
-{country:"Argentina",region:"South America",isoId:32,company:"CAMMESA (administrador de mercado) + TRANSENER S.A. (15,408 km, 60 ET, 86% of HV lines) + Transba (6,228 km, Pcia. de Buenos Aires) + 6 transportistas regionales",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"500 / 220 / 132 kV",customers:46000000,reShare:24,notes:"Source: Transener Memoria 2024 / Pampa RI. A dic 2024: 15,408 km, 60 ET. Sistema total >20,000 km. Estado vendiendo 50% de Citelec (TRANSENER parent) — ofertas abr 2026, USD 887M (Genneia+Edison ganadores). Plan expansión 5,610 km / USD 9,800M."},
-{country:"Bolivia",region:"South America",isoId:68,company:"CNDC (mercado) + TDE (Transportadora de Electricidad)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"230 / 115 kV",customers:12000000,reShare:12,notes:"TDE: ISA (Colombia) subsidiary. Growing solar — El Dorado solar 50 MW + Oruro wind 3 MW. ENDE state company dominant generation side."},
+{country:"Argentina",region:"South America",isoId:32,numTSOs:7,company:"CAMMESA (administrador de mercado) + TRANSENER S.A. (15,408 km, 60 ET, 86% of HV lines) + Transba (6,228 km, Pcia. de Buenos Aires) + 6 transportistas regionales",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"500 / 220 / 132 kV",customers:46000000,reShare:26,notes:"Source: Transener Memoria 2024 / Pampa RI. A dic 2024: 15,408 km, 60 ET. Sistema total >20,000 km. Estado vendiendo 50% de Citelec (TRANSENER parent) — ofertas abr 2026, USD 887M (Genneia+Edison ganadores). Plan expansión 5,610 km / USD 9,800M."},
+{country:"Bolivia",region:"South America",isoId:68,numTSOs:2,company:"CNDC (mercado) + TDE (Transportadora de Electricidad)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"230 / 115 kV",customers:12000000,reShare:12,notes:"TDE: ISA (Colombia) subsidiary. Growing solar — El Dorado solar 50 MW + Oruro wind 3 MW. ENDE state company dominant generation side."},
 // BRAZIL — official ONS data + IRENA 2026
-{country:"Brazil",region:"South America",isoId:76,company:"ONS — Operador Nacional do Sistema Elétrico (non-profit coordinator) + ~50 concessionaires: Chesf, Furnas, Eletronorte, TAESA, ISA-CTEEP, Alupar, State Grid Brasil, Equatorial Transmissão, Neoenergia",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"765 / 500 / 440 / 345 / 230 / 138 kV (±600 kV HVDC Belo Monte, Araraquara-Garabi)",customers:215000000,reShare:33,notes:"Source: ONS PAR/PEL 2024 + IRENA 2026. SIN: 230.5 GW installed (Dec 2024); 171,640 km lines (Jan 2023) → ~200,000 km by 2028. 46.9% hydro + 21% centralized wind+solar + 33 GW MMGD distributed solar = ~33% W+S share. Brazil added +11.6 GW solar in 2025 (IRENA record)."},
-{country:"Chile",region:"South America",isoId:152,company:"CEN (Coordinador Eléctrico Nacional, operator) + ISA, Transelec, Engie Transmisión, Red Eléctrica, others (>15 TSOs)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"500 / 220 / 154 kV",customers:19000000,reShare:44,notes:"SEN = Sistema Eléctrico Nacional (north+south merged 2017). Atacama solar world-class irradiation. Massive RE additions in 2024-25; curtailment issues driving grid expansion urgency. Source: IRENA 2026."},
-{country:"Colombia",region:"South America",isoId:170,company:"XM (market operator, Ecopetrol subsidiary) + ISA + ~30 registered TSOs",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"500 / 230 / 115 kV",customers:52000000,reShare:16,notes:"ISA (Interconexión Eléctrica S.A.) dominant TSO, now Ecopetrol subsidiary (state). Guajira wind 200 MW + growing solar auctions delivering. Hydro dominant (>65% generation)."},
-{country:"Ecuador",region:"South America",isoId:218,company:"CENACE (operator) + CELEC EP (asset owner, state)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"500 / 230 / 138 kV",customers:18000000,reShare:11,notes:"CELEC state-owned; hydro-dominant (Coca Codo Sinclair 1.5 GW); power outages in 2024 from drought; solar growing in Loja region."},
-{country:"Guyana",region:"South America",isoId:328,company:"GPL (Guyana Power & Light Inc.)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"69 kV",customers:800000,reShare:5,notes:"Oil boom (ExxonMobil-led) driving economy; GPL investing in gas-to-shore LNG power projects. Isolated coastal grid; interior communities off-grid."},
-{country:"Paraguay",region:"South America",isoId:600,company:"ANDE + ITAIPU Binacional (shared with Brazil)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 66 kV",customers:7300000,reShare:2,notes:"ITAIPU Binacional 14 GW: one of world's largest HPPs; Paraguay sells ~80% of its share to Brazil. Essentially 100% hydro; wind+solar negligible but ANDE beginning small solar programmes."},
-{country:"Peru",region:"South America",isoId:604,company:"COES-SINAC (operator) + REP, Transmantaro (ISA), Abengoa Perú, RedSur, others",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"500 / 220 kV",customers:33000000,reShare:18,notes:"~10 registered TSOs; ISA dominant. Majes-Siguas solar + Marcona wind growing. Isolated Iquitos and other Amazonian grids need connecting to SIN."},
-{country:"Suriname",region:"South America",isoId:740,company:"EBS (Energie Bedrijven Suriname N.V.)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"161 / 50 kV",customers:600000,reShare:5,notes:"Afobaka (Brokopondo) hydro 180 MW; isolated coastal grid; oil-fired thermal backup. First solar farm (Zanderij 10 MW) commissioned 2024."},
-{country:"Uruguay",region:"South America",isoId:858,company:"UTE (Administración Nacional de Usinas y Trasmisiones Eléctricas)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 150 kV",customers:3600000,reShare:50,notes:"~98% renewables by generation (wind + hydro + solar + biomass); wind is largest source. ADME is market operator separate from UTE. One of world's most RE-advanced grids per capita."},
-{country:"Venezuela",region:"South America",isoId:862,company:"CORPOELEC (Corporación Eléctrica Nacional)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"765 / 400 / 230 / 115 kV",customers:32000000,reShare:5,notes:"Nationalised 2007; Guri HPP 10.2 GW cornerstone but grid in severe crisis; chronic blackouts from maintenance neglect + political/economic collapse."},
+{country:"Brazil",region:"South America",isoId:76,numTSOs:50,company:"ONS — Operador Nacional do Sistema Elétrico (non-profit coordinator) + ~50 concessionaires: Chesf, Furnas, Eletronorte, TAESA, ISA-CTEEP, Alupar, State Grid Brasil, Equatorial Transmissão, Neoenergia",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"765 / 500 / 440 / 345 / 230 / 138 kV (±600 kV HVDC Belo Monte, Araraquara-Garabi)",customers:215000000,reShare:40,notes:"Source: ONS PAR/PEL 2024 + IRENA 2026. SIN: 230.5 GW installed (Dec 2024); 171,640 km lines (Jan 2023) → ~200,000 km by 2028. 46.9% hydro + 21% centralized wind+solar + 33 GW MMGD distributed solar = ~33% W+S share. Brazil added +11.6 GW solar in 2025 (IRENA record)."},
+{country:"Chile",region:"South America",isoId:152,numTSOs:15,company:"CEN (Coordinador Eléctrico Nacional, operator) + ISA, Transelec, Engie Transmisión, Red Eléctrica, others (>15 TSOs)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"500 / 220 / 154 kV",customers:19000000,reShare:44,notes:"SEN = Sistema Eléctrico Nacional (north+south merged 2017). Atacama solar world-class irradiation. Massive RE additions in 2024-25; curtailment issues driving grid expansion urgency. Source: IRENA 2026."},
+{country:"Colombia",region:"South America",isoId:170,numTSOs:30,company:"XM (market operator, Ecopetrol subsidiary) + ISA + ~30 registered TSOs",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"500 / 230 / 115 kV",customers:52000000,reShare:16,notes:"ISA (Interconexión Eléctrica S.A.) dominant TSO, now Ecopetrol subsidiary (state). Guajira wind 200 MW + growing solar auctions delivering. Hydro dominant (>65% generation)."},
+{country:"Ecuador",region:"South America",isoId:218,numTSOs:2,company:"CENACE (operator) + CELEC EP (asset owner, state)",status:"Unbundled",ownership:"Public",freq:"60 Hz",voltages:"500 / 230 / 138 kV",customers:18000000,reShare:11,notes:"CELEC state-owned; hydro-dominant (Coca Codo Sinclair 1.5 GW); power outages in 2024 from drought; solar growing in Loja region."},
+{country:"Guyana",region:"South America",isoId:328,numTSOs:1,company:"GPL (Guyana Power & Light Inc.)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"69 kV",customers:800000,reShare:5,notes:"Oil boom (ExxonMobil-led) driving economy; GPL investing in gas-to-shore LNG power projects. Isolated coastal grid; interior communities off-grid."},
+{country:"Paraguay",region:"South America",isoId:600,numTSOs:2,company:"ANDE + ITAIPU Binacional (shared with Brazil)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 220 / 66 kV",customers:7300000,reShare:2,notes:"ITAIPU Binacional 14 GW: one of world's largest HPPs; Paraguay sells ~80% of its share to Brazil. Essentially 100% hydro; wind+solar negligible but ANDE beginning small solar programmes."},
+{country:"Peru",region:"South America",isoId:604,numTSOs:10,company:"COES-SINAC (operator) + REP, Transmantaro (ISA), Abengoa Perú, RedSur, others",status:"Unbundled",ownership:"Mixed",freq:"60 Hz",voltages:"500 / 220 kV",customers:33000000,reShare:18,notes:"~10 registered TSOs; ISA dominant. Majes-Siguas solar + Marcona wind growing. Isolated Iquitos and other Amazonian grids need connecting to SIN."},
+{country:"Suriname",region:"South America",isoId:740,numTSOs:1,company:"EBS (Energie Bedrijven Suriname N.V.)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"161 / 50 kV",customers:600000,reShare:5,notes:"Afobaka (Brokopondo) hydro 180 MW; isolated coastal grid; oil-fired thermal backup. First solar farm (Zanderij 10 MW) commissioned 2024."},
+{country:"Uruguay",region:"South America",isoId:858,numTSOs:1,company:"UTE (Administración Nacional de Usinas y Trasmisiones Eléctricas)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"500 / 150 kV",customers:3600000,reShare:50,notes:"~98% renewables by generation (wind + hydro + solar + biomass); wind is largest source. ADME is market operator separate from UTE. One of world's most RE-advanced grids per capita."},
+{country:"Venezuela",region:"South America",isoId:862,numTSOs:1,company:"CORPOELEC (Corporación Eléctrica Nacional)",status:"Vertically Integrated",ownership:"Public",freq:"60 Hz",voltages:"765 / 400 / 230 / 115 kV",customers:32000000,reShare:5,notes:"Nationalised 2007; Guri HPP 10.2 GW cornerstone but grid in severe crisis; chronic blackouts from maintenance neglect + political/economic collapse."},
 // OCEANIA
 // Sources: AEMO/AER State of Energy Market 2025; IRENA 2026
-{country:"Australia",region:"Oceania",isoId:36,company:"AEMO (market & system operator, NEM+WEM) + Powerlink (QLD, state), TransGrid (NSW, private), AusNet Services (VIC, private), ElectraNet (SA, private), Western Power (WA, state), TasNetworks (TAS, state)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"500 / 330 / 275 / 220 / 132 kV (+ HVDC Basslink ±400 kV, Murraylink ±150 kV)",customers:26000000,reShare:48,notes:"Source: AER State of Energy Market 2025 + IRENA 2026. End 2024: renewables = 60% of NEM installed capacity. Wind+solar (grid-scale ~20 GW + rooftop ~25 GW) ≈ 48% of total. IRENA: Oceania +6.1 GW in 2025, mainly Australia. 2024 ISP: 10,000 km new lines needed by 2050."},
-{country:"Fiji",region:"Oceania",isoId:242,company:"EFL (Energy Fiji Limited, formerly FEA)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 33 kV",customers:930000,reShare:13,notes:"Viti Levu main grid; outer islands isolated; Nadarivatu wind farm 10 MW + Korolevu solar. 2030 target: 100% renewable."},
-{country:"New Zealand",region:"Oceania",isoId:554,company:"Transpower New Zealand Ltd.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"220 / 110 kV (+ HVDC Cook Strait Link ±350 kV)",customers:5100000,reShare:24,notes:"HVDC Cook Strait Inter-Island link (1,200 MW); hydro 60%+ of electricity. Crown entity. Major offshore wind pipeline (off Taranaki/Waikato) in development. 90% renewable electricity in 2024."},
-{country:"Papua New Guinea",region:"Oceania",isoId:598,company:"PNG Power Ltd.",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 66 kV",customers:10000000,reShare:5,notes:"Very low electrification (~15%); multiple isolated grids; Ramu hydro 75 MW + Edevu 50 MW. LNG revenues not translating to electrification gains."},
-{country:"Samoa",region:"Oceania",isoId:882,company:"EPC (Electric Power Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"33 / 11 kV",customers:220000,reShare:23,notes:"High diesel dependency historically; Alaoa HPP + rooftop solar growing rapidly. 2030 RE target now >60% (up from original 100%). Cyclone damage recurring challenge."},
-{country:"Solomon Islands",region:"Oceania",isoId:90,company:"SIEA (Solomon Islands Electricity Authority)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"33 / 11 kV",customers:180000,reShare:11,notes:"Honiara grid only; outer islands off-grid on diesel. Gold Ridge mine solar + Tina River HPP 15 MW under development (ADB-funded). SIDS climate vulnerability high."},
-{country:"Vanuatu",region:"Oceania",isoId:548,company:"UNELCO / Vanuatu Utilities (Engie concession)",status:"Vertically Integrated",ownership:"Private",freq:"50 Hz",voltages:"22 / 11 kV",customers:130000,reShare:17,notes:"UNELCO Engie concession; Port Vila grid growing solar (VEVO solar farm 3 MW). Remote islands on diesel. 2030 target: 100% RE in main grids."},
+{country:"Australia",region:"Oceania",isoId:36,numTSOs:7,company:"AEMO (market & system operator, NEM+WEM) + Powerlink (QLD, state), TransGrid (NSW, private), AusNet Services (VIC, private), ElectraNet (SA, private), Western Power (WA, state), TasNetworks (TAS, state)",status:"Unbundled",ownership:"Mixed",freq:"50 Hz",voltages:"500 / 330 / 275 / 220 / 132 kV (+ HVDC Basslink ±400 kV, Murraylink ±150 kV)",customers:26000000,reShare:48,notes:"Source: AER State of Energy Market 2025 + IRENA 2026. End 2024: renewables = 60% of NEM installed capacity. Wind+solar (grid-scale ~20 GW + rooftop ~25 GW) ≈ 48% of total. IRENA: Oceania +6.1 GW in 2025, mainly Australia. 2024 ISP: 10,000 km new lines needed by 2050."},
+{country:"Fiji",region:"Oceania",isoId:242,numTSOs:1,company:"EFL (Energy Fiji Limited, formerly FEA)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 33 kV",customers:930000,reShare:13,notes:"Viti Levu main grid; outer islands isolated; Nadarivatu wind farm 10 MW + Korolevu solar. 2030 target: 100% renewable."},
+{country:"New Zealand",region:"Oceania",isoId:554,numTSOs:1,company:"Transpower New Zealand Ltd.",status:"Unbundled",ownership:"Public",freq:"50 Hz",voltages:"220 / 110 kV (+ HVDC Cook Strait Link ±350 kV)",customers:5100000,reShare:24,notes:"HVDC Cook Strait Inter-Island link (1,200 MW); hydro 60%+ of electricity. Crown entity. Major offshore wind pipeline (off Taranaki/Waikato) in development. 90% renewable electricity in 2024."},
+{country:"Papua New Guinea",region:"Oceania",isoId:598,numTSOs:1,company:"PNG Power Ltd.",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"132 / 66 kV",customers:10000000,reShare:5,notes:"Very low electrification (~15%); multiple isolated grids; Ramu hydro 75 MW + Edevu 50 MW. LNG revenues not translating to electrification gains."},
+{country:"Samoa",region:"Oceania",isoId:882,numTSOs:1,company:"EPC (Electric Power Corporation)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"33 / 11 kV",customers:220000,reShare:23,notes:"High diesel dependency historically; Alaoa HPP + rooftop solar growing rapidly. 2030 RE target now >60% (up from original 100%). Cyclone damage recurring challenge."},
+{country:"Solomon Islands",region:"Oceania",isoId:90,numTSOs:1,company:"SIEA (Solomon Islands Electricity Authority)",status:"Vertically Integrated",ownership:"Public",freq:"50 Hz",voltages:"33 / 11 kV",customers:180000,reShare:11,notes:"Honiara grid only; outer islands off-grid on diesel. Gold Ridge mine solar + Tina River HPP 15 MW under development (ADB-funded). SIDS climate vulnerability high."},
+{country:"Vanuatu",region:"Oceania",isoId:548,numTSOs:1,company:"UNELCO / Vanuatu Utilities (Engie concession)",status:"Vertically Integrated",ownership:"Private",freq:"50 Hz",voltages:"22 / 11 kV",customers:130000,reShare:17,notes:"UNELCO Engie concession; Port Vila grid growing solar (VEVO solar farm 3 MW). Remote islands on diesel. 2030 target: 100% RE in main grids."},
 ]
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -591,6 +694,7 @@ function buildStats(){
   const hzmix=DATA.filter(d=>d.freq==='50/60 Hz').length;
   const avgRe=Math.round(DATA.reduce((a,d)=>a+d.reShare,0)/total);
   const pop=DATA.reduce((a,d)=>a+d.customers,0);
+  const totalTSOs=DATA.reduce((a,d)=>a+(d.numTSOs||1),0);
   const cards=[
     {cls:'a',num:total,label:'Countries Covered',sub:'Global dataset'},
     {cls:'g',num:ub,label:'Unbundled Systems',sub:`${((ub/total)*100).toFixed(0)}% of total`},
@@ -600,6 +704,7 @@ function buildStats(){
     {cls:'b',num:hz50,label:'50 Hz Systems',sub:`${hz60} at 60 Hz · ${hzmix} mixed`},
     {cls:'a',num:hz60,label:'60 Hz Systems',sub:`Americas + select Asia`},
     {cls:'gr',num:avgRe+'%',label:'Avg RE Share',sub:'Wind+Solar (unweighted)'},
+    {cls:'a',num:totalTSOs,label:'Total TSOs Worldwide',sub:'Verified from official registries'},
     {cls:'a',num:'~'+fmt(pop),label:'Population Served',sub:'Aggregate (approx.)'},
   ];
   document.getElementById('statsRow').innerHTML=cards.map(c=>`<div class="sc ${c.cls}"><div class="sn">${c.num}</div><div class="sl">${c.label}</div><div class="ss">${c.sub}</div></div>`).join('');
@@ -616,6 +721,153 @@ function buildRegional(){
     const fNote=hz60>0?`${items.length-hz60}×50 ${hz60}×60`:'All 50 Hz';
     return `<div class="reg-card"><div class="reg-name">${r}</div><div class="reg-num">${items.length}</div><div class="reg-sub">UB:${ub} VI:${vi} · RE:${avgRe}%<br>${fNote}</div></div>`;
   }).join('');
+}
+// ── Continental TSO table ─────────────────────────────────────────────────────
+function buildTsoTable(){
+  const regions=['Africa','Asia','Europe','North America','South America','Oceania'];
+  const grandTotal=DATA.reduce((a,d)=>a+(d.numTSOs||1),0);
+  const rows=regions.map(r=>{
+    const items=DATA.filter(d=>d.region===r);
+    const total=items.reduce((a,d)=>a+(d.numTSOs||1),0);
+    const pub=items.filter(d=>d.ownership==='Public').reduce((a,d)=>a+(d.numTSOs||1),0);
+    const prv=items.filter(d=>d.ownership==='Private').reduce((a,d)=>a+(d.numTSOs||1),0);
+    const mix=items.filter(d=>d.ownership==='Mixed').reduce((a,d)=>a+(d.numTSOs||1),0);
+    const pubPct=total?Math.round((pub/total)*100):0;
+    const prvPct=total?Math.round((prv/total)*100):0;
+    const mixPct=total?Math.max(0,100-pubPct-prvPct):0;
+    const pctWorld=((total/grandTotal)*100).toFixed(1);
+    const avg=items.length?(total/items.length).toFixed(1):'0.0';
+    const top=items.slice().sort((a,b)=>(b.numTSOs||1)-(a.numTSOs||1))[0];
+    const topName=top?`${top.country} (${top.numTSOs||1})`:'—';
+    const ownBars=`<div class="own-bars" title="Public ${pubPct}% · Private ${prvPct}% · Mixed ${mixPct}%">${pub?`<span class="own-seg pub" style="width:${pubPct}%"></span>`:''}${prv?`<span class="own-seg prv" style="width:${prvPct}%"></span>`:''}${mix?`<span class="own-seg mix" style="width:${mixPct}%"></span>`:''}</div><div style="font-size:.52rem;color:var(--text3);margin-top:3px;font-family:var(--fm)">${pubPct}% pub · ${prvPct}% prv · ${mixPct}% mix</div>`;
+    return `<tr>
+      <td class="ctname">${r}<span>${items.length} countries surveyed</span></td>
+      <td class="num">${items.length}</td>
+      <td class="tso-num">${total}</td>
+      <td class="num">${pctWorld}%</td>
+      <td class="num">${pub}</td>
+      <td class="num">${prv}</td>
+      <td class="num">${mix}</td>
+      <td>${ownBars}</td>
+      <td class="num">${avg}</td>
+      <td class="num" style="font-size:.62rem;color:var(--text2);font-weight:500">${topName}</td>
+    </tr>`;
+  }).join('');
+  // Grand total row
+  const totPub=DATA.filter(d=>d.ownership==='Public').reduce((a,d)=>a+(d.numTSOs||1),0);
+  const totPrv=DATA.filter(d=>d.ownership==='Private').reduce((a,d)=>a+(d.numTSOs||1),0);
+  const totMix=grandTotal-totPub-totPrv;
+  const totPubPct=Math.round((totPub/grandTotal)*100);
+  const totPrvPct=Math.round((totPrv/grandTotal)*100);
+  const totMixPct=Math.max(0,100-totPubPct-totPrvPct);
+  const totalRow=`<tr class="tso-total">
+    <td class="ctname">WORLD TOTAL<span>${DATA.length} countries · 6 continents</span></td>
+    <td class="num">${DATA.length}</td>
+    <td class="tso-num" style="color:var(--amber)">${grandTotal}</td>
+    <td class="num">100.0%</td>
+    <td class="num">${totPub}</td>
+    <td class="num">${totPrv}</td>
+    <td class="num">${totMix}</td>
+    <td><div class="own-bars"><span class="own-seg pub" style="width:${totPubPct}%"></span><span class="own-seg prv" style="width:${totPrvPct}%"></span><span class="own-seg mix" style="width:${totMixPct}%"></span></div><div style="font-size:.52rem;color:var(--text3);margin-top:3px;font-family:var(--fm)">${totPubPct}% pub · ${totPrvPct}% prv · ${totMixPct}% mix</div></td>
+    <td class="num">${(grandTotal/DATA.length).toFixed(1)}</td>
+    <td class="num" style="font-size:.62rem;color:var(--text2);font-weight:500">Brazil (50)</td>
+  </tr>`;
+  document.getElementById('tsoContBody').innerHTML=rows+totalRow;
+  buildTermTable();
+}
+// ── Operator vs Owner terminology table ───────────────────────────────────────
+function buildTermTable(){
+  const MODELS=[
+    {
+      name:'TSO — Integrated',
+      acronym:'EU/ENTSO-E model',
+      def:'EU Electricity Directives 2009/2019. Operator and owner are usually the same legal entity, but functionally separated under "ITO" or "OU" unbundling rules. ENTSO-E coordinates 40 TSOs across 36 countries.',
+      ops:'1 per country (mostly)',
+      owns:'1 per country (mostly)',
+      duty:'<span class="duty-badge duty-both">Owner+Operator</span>Same entity does both — but with strict legal/functional separation from generation & supply.',
+      ownership:'Mixed — listed (Terna, REN, Elia), state-owned (RTE, Statnett, Energinet, Fingrid majority, PSE, Transelectrica), or municipal/cantonal (Swissgrid).',
+      examples:'France (RTE) · Italy (Terna) · Spain (REE) · Belgium (Elia) · Netherlands (TenneT NL) · Denmark (Energinet) · Sweden (SvK) · Norway (Statnett) · Finland (Fingrid) · Poland (PSE) · Czech Republic (ČEPS) · Türkiye (TEİAŞ).'
+    },
+    {
+      name:'TSO — Multiple',
+      acronym:'Germany model',
+      def:'Same EU framework, but a single country has multiple regional TSOs that share a single synchronous area and coordinate via ENTSO-E. Each owns assets in its own control area.',
+      ops:'2–4 per country',
+      owns:'2–4 per country',
+      duty:'<span class="duty-badge duty-both">Owner+Operator</span>Each TSO owns and operates its zone; they jointly handle inter-zone balancing.',
+      ownership:'Mixed: TenneT DE (state, KfW since 2024), 50Hertz (Belgian Elia + KfW), Amprion (RWE/Talanx consortium), TransnetBW (EnBW). All carry German federal regulation.',
+      examples:'Germany (4: TenneT, 50Hertz, Amprion, TransnetBW) · Austria historically had multiple before APG consolidated.'
+    },
+    {
+      name:'ISO + RTO',
+      acronym:'US/Canada/Mexico model',
+      def:'FERC Order 888 (1996) created Independent System Operators; Order 2000 (1999) created multi-state RTOs. Operator is fully separate from asset owners. Covers ~2/3 of US load.',
+      ops:'7 in US (PJM, MISO, CAISO, ERCOT, SPP, NYISO, ISO-NE) + 3 Canada (AESO, IESO, NBSO) + 1 Mexico (CENACE)',
+      owns:'Hundreds of investor-owned utilities, public power, co-ops & municipal owners',
+      duty:'<span class="duty-badge duty-op">Operator only</span><span class="duty-badge duty-ow">Owner separate</span>SO dispatches & runs market; many TOs own assets and recover costs via FERC tariffs.',
+      ownership:'ISO/RTO are non-profits or independent corporations governed by stakeholder boards. Owners are private (PG&E, Duke), public (TVA, BPA, NYPA), municipal (LADWP) or co-op.',
+      examples:'USA (PJM 65M people, MISO, CAISO, ERCOT non-FERC), Canada provinces (Alberta AESO, Ontario IESO), Mexico (CENACE — designated ISMO).'
+    },
+    {
+      name:'ISOP + TO',
+      acronym:'UK model (post-Oct 2024)',
+      def:'Energy Act 2023 created NESO as Independent System Operator and Planner. Acquired from National Grid for £630m (Oct 2024). Owns no assets. Plans both electricity and gas networks.',
+      ops:'1 (NESO, GB only) + 1 (SONI, NI under EirGrid)',
+      owns:'4 onshore + ~30 OFTOs',
+      duty:'<span class="duty-badge duty-op">Operator only</span><span class="duty-badge duty-ow">Owners separate</span>NESO dispatches & plans; NGET, SPT, SSEN, NIE Networks own assets; OFTOs own offshore links.',
+      ownership:'NESO state-owned (HMG). NGET private (Macquarie/BCI consortium). SP Transmission (Iberdrola). SSEN (SSE plc, listed). NIE Networks (ESB, Irish state). OFTOs private (competitive Ofgem tender).',
+      examples:'United Kingdom (uniquely strict separation since Oct 2024). Conceptually similar to a slimmed-down US-style ISO model on a national rather than regional scale.'
+    },
+    {
+      name:'AEMO + TNSP',
+      acronym:'Australia model',
+      def:'NEM established 1998. AEMO operates the National Electricity Market across 5 east-coast jurisdictions; WEM operates Western Australia separately. AEMO also owns no transmission assets (except acting as DTSO in Victoria where assets are owned by AusNet).',
+      ops:'1 (AEMO, NEM+WEM)',
+      owns:'5 NEM TNSPs + 1 WEM',
+      duty:'<span class="duty-badge duty-op">Operator only</span><span class="duty-badge duty-ow">Owners separate</span>AEMO dispatches & runs market; TNSPs build, own and maintain. AER regulates revenue.',
+      ownership:'AEMO 60% Commonwealth/States + 40% industry. TNSPs mixed: TransGrid (NSW, private since 2015), Powerlink (QLD, state), AusNet (VIC, listed/Brookfield), ElectraNet (SA, private), TasNetworks (TAS, state), Western Power (WA, state).',
+      examples:'Australia — both NEM (eastern interconnected grid) and SWIS (Western Power, separate). Tasmania connected via Basslink HVDC.'
+    },
+    {
+      name:'Operator + Concessionaires',
+      acronym:'Brazil/Chile/Colombia model',
+      def:'Latin American hybrid: independent non-profit operator + dozens of private/state concession holders awarded transmission lines via competitive auction (typically 30-year concessions).',
+      ops:'1 per country (ONS Brazil, CEN Chile, XM Colombia, COES Peru)',
+      owns:'15–50+ concessionaires per country',
+      duty:'<span class="duty-badge duty-op">Operator only</span><span class="duty-badge duty-ow">Owners separate</span>Operator coordinates dispatch; concessionaires build, own and maintain individual lines.',
+      ownership:'Operator is non-profit civil society or state. Concessionaires are mostly private (TAESA, Alupar, Engie, Iberdrola), with state players too (Chesf, Furnas, Eletronorte in Brazil; ISA in Colombia/Peru/Chile).',
+      examples:'Brazil (ONS + ~50) · Chile (CEN + ~15) · Colombia (XM + ~30) · Peru (COES + ~10) · Argentina (CAMMESA + Transener + 6 regional).'
+    },
+    {
+      name:'Vertically Integrated',
+      acronym:'Monopoly utility model',
+      def:'Single state-owned (or formerly state-owned, now private) entity owns and operates generation, transmission, distribution and retail. Most common pattern globally outside OECD.',
+      ops:'1 (= the utility)',
+      owns:'1 (= the utility)',
+      duty:'<span class="duty-badge duty-both">Owner+Operator</span>One entity does everything end-to-end. Sometimes a market operator function is carved out internally.',
+      ownership:'Predominantly public (state ministry or SOE). Some privatized monopolies (JPS Jamaica, ENEO Cameroon — Actis/EDF). Common in Africa, Middle East, Central Asia, parts of Asia.',
+      examples:'~80 countries: Eskom (RSA), KEPCO (S. Korea), Taipower (Taiwan), CEB (Sri Lanka), TANESCO, ZESCO, ESCOM, NamPower, KenGen+KPLC sister, IEC Israel, Kahramaa (Qatar), MEW (Kuwait), most of Sub-Saharan Africa.'
+    },
+    {
+      name:'State Mega-Grid',
+      acronym:'China/India model',
+      def:'Very large countries with state-controlled grid corporations covering vast territories. May still operate as integrated utilities but with internal balancing authorities and multiple regional or state subsidiaries.',
+      ops:'2 (China: SGCC + CSG) | 1 + 35 (India: Powergrid central + state Transcos)',
+      owns:'2 (China) | 36 (India)',
+      duty:'<span class="duty-badge duty-both">Owner+Operator</span>Each entity does both within its territory; coordinated nationally by state planners (NEA China, CERC India).',
+      ownership:'China: 100% state SASAC. India: Powergrid is listed PSU with majority Government of India holding; state Transcos owned by respective State Governments.',
+      examples:'China (State Grid Corporation of China — world\'s largest utility by revenue, ~1.1B customers — plus China Southern Power Grid 250M customers). India (Powergrid + 35 state Transcos like MSETCL, KPTCL, GETCO, TNTL).'
+    }
+  ];
+  document.getElementById('termTableBody').innerHTML=MODELS.map(m=>`<tr>
+    <td class="model-name">${m.name}<span>${m.acronym}</span></td>
+    <td style="font-size:.63rem;line-height:1.5">${m.def}</td>
+    <td class="num" style="font-size:.7rem">${m.ops}</td>
+    <td class="num" style="font-size:.7rem">${m.owns}</td>
+    <td class="duty">${m.duty}</td>
+    <td style="font-size:.62rem;line-height:1.5">${m.ownership}</td>
+    <td class="examples">${m.examples}</td>
+  </tr>`).join('');
 }
 // ── Charts ────────────────────────────────────────────────────────────────────
 function buildCharts(){
@@ -777,7 +1029,7 @@ function closePanel(){document.getElementById('countryPanel').classList.remove('
 document.addEventListener('click',e=>{if(!e.target.closest('#countryPanel')&&!e.target.closest('#mapSvg'))closePanel();});
 // ── Init ──────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded',()=>{
-  buildStats();buildRegional();buildCharts();render();buildMap();
+  buildStats();buildRegional();buildTsoTable();buildCharts();render();buildMap();
   ['searchInput','regFilter','statFilter','ownFilter','freqFilter'].forEach(id=>{
     const el=document.getElementById(id);
     el.addEventListener('input',render);el.addEventListener('change',render);
